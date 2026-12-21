@@ -1,0 +1,15 @@
+# Vite TanStack FSD Template
+
+Reusable SPA starter with React, TypeScript, TanStack, Supabase Auth, Tailwind, and FSD.
+
+## Setup
+
+Requires Node 22.12+ and pnpm 12. Copy `.env.example` to `.env.local`, add the Supabase URL and publishable key, then run `pnpm install && pnpm dev`.
+
+Configure Google in Supabase Authentication → Providers and add the local and deployed callback URLs under Authentication → URL Configuration. Generate database types with the Supabase CLI and `scripts/generate-types.sh`; this template intentionally has no tables, migrations, or storage.
+
+Theme tokens live in `src/index.css`. The app is an SPA; configure the host to rewrite unknown routes to `/index.html` (for example Vercel `rewrites`, Netlify `_redirects`, or equivalent).
+
+Skills are project-local under `.agents/skills` and TanStack Intent is configured through the project package. Update them with the official `skills` and `@tanstack/intent` CLIs after reviewing each skill. Optional Supabase MCP is documented only; add it locally as read-only and never commit tokens.
+
+Use this repository as a GitHub template: create a new repository from it, copy `.env.example`, and run the checks in `AGENTS.md`.
