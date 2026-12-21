@@ -13,3 +13,9 @@ Theme tokens live in `src/index.css`. The app is an SPA; configure the host to r
 Skills are project-local under `.agents/skills` and TanStack Intent is configured through the project package. Update them with the official `skills` and `@tanstack/intent` CLIs after reviewing each skill. Optional Supabase MCP is documented only; add it locally as read-only and never commit tokens.
 
 Use this repository as a GitHub template: create a new repository from it, copy `.env.example`, and run the checks in `AGENTS.md`.
+
+## Husky and Graphify
+
+Husky runs lint-staged on pre-commit and typecheck/tests on pre-push. Hooks are installed automatically by `pnpm install` through the `prepare` script.
+
+Graphify prerequisites are Python 3.10+ and [uv](https://docs.astral.sh/uv/). Install the official package with `uv tool install graphifyy`, then register it for Codex in this repository with `graphify install --project --platform codex`. Build or refresh the graph with `graphify update .`; generated files go to `graphify-out/` and are ignored. The Husky pre-commit hook refreshes it opportunistically when the `graphify` executable is available.
