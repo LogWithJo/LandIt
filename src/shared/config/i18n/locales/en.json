@@ -18,6 +18,11 @@
     "themes": { "light": "Light", "dark": "Dark", "system": "System" }
   },
   "states": {
+    "loading": "Loading",
+    "close": "Close",
+    "toggleSidebar": "Toggle sidebar",
+    "sidebarTitle": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
     "error": "Something went wrong",
     "retry": "Try again",
     "notFound": "Page not found",
@@ -29,6 +34,7 @@
       "notFound": "Not found"
     }
   },
+  "dashboard": { "title": "Dashboard" },
   "errors": {
     "permission": "You don't have permission to do that.",
     "authentication": "Your session has expired. Please sign in again.",

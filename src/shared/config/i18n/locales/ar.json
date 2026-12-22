@@ -18,6 +18,11 @@
     "themes": { "light": "فاتح", "dark": "داكن", "system": "حسب الجهاز" }
   },
   "states": {
+    "loading": "جارٍ التحميل",
+    "close": "إغلاق",
+    "toggleSidebar": "تبديل الشريط الجانبي",
+    "sidebarTitle": "الشريط الجانبي",
+    "sidebarDescription": "يعرض الشريط الجانبي على الأجهزة المحمولة.",
     "error": "حصل خطأ",
     "retry": "حاول تاني",
     "notFound": "الصفحة مش موجودة",
@@ -29,6 +34,7 @@
       "notFound": "غير موجودة"
     }
   },
+  "dashboard": { "title": "لوحة التحكم" },
   "errors": {
     "permission": "ليست لديك صلاحية لتنفيذ ذلك.",
     "authentication": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
