@@ -28,5 +28,15 @@
       "error": "Error",
       "notFound": "Not found"
     }
-  }
+  },
+  "errors": {
+    "permission": "You don't have permission to do that.",
+    "authentication": "Your session has expired. Please sign in again.",
+    "validation": "Check the information and try again.",
+    "notFound": "The requested item wasn't found.",
+    "network": "Connection problem. Check your internet and try again.",
+    "temporary": "A temporary problem occurred. Please try again.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "app": { "offline": "You're offline. Some features may be unavailable." }
 }

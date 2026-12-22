@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useSearch } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { signInWith } from '@/shared/api/auth';
 import { authProviders, type AuthProvider } from '@/shared/config/auth';
 import { Alert, AlertDescription } from '@/shared/ui/alert';
 import { Button } from '@/shared/ui/button';
+import { useSearch } from '@tanstack/react-router';
 
 const names: Record<AuthProvider, string> = {
   google: 'Google',
@@ -13,8 +13,17 @@ const names: Record<AuthProvider, string> = {
 
 export function LoginPage() {
   const { t } = useTranslation();
-  const { redirect } = useSearch({ from: '/login' });
-  const [failed, setFailed] = useState(false);
+  const { redirect, error, error_code, error_description } = useSearch({
+    from: '/login',
+  }) as {
+    redirect?: string;
+    error?: string;
+    error_code?: string;
+    error_description?: string;
+  };
+  const [failed, setFailed] = useState(
+    Boolean(error || error_code || error_description),
+  );
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-3 p-4">
