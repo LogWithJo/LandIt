@@ -1,15 +1,22 @@
 name: CI
-on: [push,pull_request]
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
-  verify:
-    runs-on: ubuntu-latest
+  check:
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with: {version: 12.26.0}
-      - uses: actions/setup-node@v4
-        with: {node-version-file: '.nvmrc', cache: pnpm}
-      - run: pnpm install --frozen-lockfile
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+        with:
+          runtime: node@24
+          cache: true
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
