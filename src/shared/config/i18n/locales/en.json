@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "home": "Home",
+    "settings": "Settings",
+    "dashboard": "Dashboard",
+    "workspace": "Workspace",
+    "english": "English"
+  },
+  "auth": {
+    "signOut": "Signout",
+    "error": "Sign-in failed. Please try again.",
+    "continueWith": "Continue with {{provider}}"
+  },
+  "settings": {
+    "profile": "Profile",
+    "theme": "Theme",
+    "language": "Language",
+    "themes": { "light": "Light", "dark": "Dark", "system": "System" }
+  },
+  "states": {
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "notFound": "Page not found",
+    "goHome": "Go home",
+    "demoTitle": "Route state demos",
+    "demo": {
+      "pending": "Pending",
+      "error": "Error",
+      "notFound": "Not found"
+    }
+  }
+}

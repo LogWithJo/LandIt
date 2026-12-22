@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "settings": "الإعدادات",
+    "dashboard": "لوحة التحكم",
+    "workspace": "مساحة العمل",
+    "english": "الإنجليزية"
+  },
+  "auth": {
+    "signOut": "تسجيل الخروج",
+    "error": "فشل تسجيل الدخول. حاول مرة أخرى.",
+    "continueWith": "المتابعة باستخدام {{provider}}"
+  },
+  "settings": {
+    "profile": "الملف الشخصي",
+    "theme": "المظهر",
+    "language": "اللغة",
+    "themes": { "light": "فاتح", "dark": "داكن", "system": "حسب الجهاز" }
+  },
+  "states": {
+    "error": "حصل خطأ",
+    "retry": "حاول تاني",
+    "notFound": "الصفحة مش موجودة",
+    "goHome": "الرئيسية",
+    "demoTitle": "تجربة حالات الصفحة",
+    "demo": {
+      "pending": "قيد التحميل",
+      "error": "خطأ",
+      "notFound": "غير موجودة"
+    }
+  }
+}
