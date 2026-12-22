@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AppProviders } from '../providers';
+import { AppProviders } from '@/app/providers';
 import '@/index.css';
 import '@/shared/config/i18n';
 
