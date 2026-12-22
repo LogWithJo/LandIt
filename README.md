@@ -4,7 +4,7 @@ Reusable SPA starter with React, TypeScript, TanStack, Supabase Auth, Tailwind, 
 
 ## Setup
 
-Requires Node 22.12+ and pnpm 12. Copy `.env.example` to `.env.local`, add the Supabase URL and publishable key, then run `pnpm install && pnpm dev`.
+Requires Node 22.19+ and pnpm 12.26+. Copy `.env.example` to `.env.local`, add the Supabase URL and publishable key, then run `pnpm install && pnpm dev`.
 
 Configure Google in Supabase Authentication → Providers and add the local and deployed callback URLs under Authentication → URL Configuration. Generate database types with the Supabase CLI and `scripts/generate-types.sh`; this template intentionally has no tables, migrations, or storage.
 
@@ -16,6 +16,6 @@ Use this repository as a GitHub template: create a new repository from it, copy 
 
 ## Husky and Graphify
 
-Husky runs lint-staged on pre-commit and typecheck/tests on pre-push. Hooks are installed automatically by `pnpm install` through the `prepare` script.
+Husky runs lint-staged on pre-commit and TypeScript typechecking on pre-push. Hooks are installed automatically by `pnpm install` through the `prepare` script. This starter does not include a test runner or test files.
 
 Graphify prerequisites are Python 3.10+ and [uv](https://docs.astral.sh/uv/). Install the official package with `uv tool install graphifyy`, then register it for Codex in this repository with `graphify install --project --platform codex`. Build or refresh the graph with `graphify update .`; generated files go to `graphify-out/` and are ignored. The Husky pre-commit hook refreshes it opportunistically when the `graphify` executable is available.

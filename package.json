@@ -1,5 +1,6 @@
 {
   "name": "vite-tanstack-fsd-template",
+  "type": "module",
   "version": "1.0.0",
   "description": "Production-ready Vite React TanStack FSD template",
   "scripts": {
