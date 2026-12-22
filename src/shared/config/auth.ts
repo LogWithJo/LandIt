@@ -1,2 +1,2 @@
-export const authMethods={emailPassword:true,magicLink:false,google:true} as const;
-export const SETTINGS_BACK_REDIRECT='';
+export const authProviders = ['google', 'github'] as const;
+export type AuthProvider = (typeof authProviders)[number];
