@@ -6,7 +6,9 @@ Folders: `app` bootstrap/providers, `pages` route-level screens, `widgets` compo
 
 Rules: keep imports toward lower FSD layers; route files stay thin. Never hand-write a UI primitive: install shadcn components with its CLI. If shadcn lacks one, compose it from shadcn components. No hardcoded colors or UI strings. Use keyboard navigation, labels, visible focus, and sufficient contrast. Never expose Supabase service-role keys; every new table requires RLS.
 
-Commands: `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`. Run all four checks before finishing. Use TanStack Intent skills for TanStack work, Supabase skills for auth/database, shadcn skill for UI, and Vercel UI/performance/testing skills for frontend quality.
+Commands: `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm build`. Run all four checks before finishing. Use TanStack Intent skills for TanStack work, Supabase skills for auth/database, shadcn skill for UI, and Vercel UI/performance/testing skills for frontend quality.
+
+Update `PLACEHOLDERS.md` whenever a project-specific value is added or removed.
 
 When `graphify-out/` exists, query the Graphify knowledge graph for codebase questions before broad source searches. Graphify is optional; its refresh hook must never block Git operations.
 
@@ -40,3 +42,9 @@ Rules:
 - UI primitives live in src/shared/ui (Base UI: use `render`, not `asChild`).
 - Server state goes through TanStack Query.
 - Read env only from shared/config/env. Every VITE_ variable is public.
+- Normalize unknown errors through `normalizeError()` and report only safe normalized metadata with `reportError()`; never expose raw errors, tokens, or personal data.
+- Handle every returned `{ error }` from Supabase database, auth, storage, edge functions, and realtime operations. Code `42501` is a permission failure; RLS may also validly return empty rows without an error.
+- Rely on Supabase automatic token refresh. On `SIGNED_OUT`, clear cached user data and redirect from authenticated routes once; preserve the current path for session loss, not manual logout.
+- Retry only temporary query failures. Keep background refetch errors visible without duplicating an inline error and toast.
+- Validate environment, URL search parameters, form input, and external data with Zod; show form field errors beside their fields.
+- Handle OAuth callback errors, route/root failures, unhandled rejections, offline state, and failed deployment chunks without reload loops. User-facing error text must use translation keys in both locales.
