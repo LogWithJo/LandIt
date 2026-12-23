@@ -1,0 +1,113 @@
+import { useLoaderData } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
+import { ExternalLink } from 'lucide-react';
+import {
+  Table as ShadcnTable,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shared/ui/table';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/shared/ui/tooltip';
+import { Button } from '@/shared/ui/button';
+import { Badge } from '@/shared/ui/badge';
+import NoJobs from './no-jobs';
+
+function Table() {
+  const { data } = useLoaderData({ from: '/_authenticated/_app/jobs/' });
+  const { t, i18n } = useTranslation();
+
+  const formatDate = (date: string) =>
+    new Intl.DateTimeFormat(i18n.language, {
+      month: 'short',
+      day: 'numeric',
+    }).format(new Date(date));
+
+  if (data.length === 0) {
+    return <NoJobs />;
+  }
+
+  return (
+    <TooltipProvider>
+      <div className="overflow-hidden rounded-xl border border-border/60 bg-card/40">
+        <ShadcnTable className="table-fixed">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-[35%] ps-6">
+                {t('jobs.table.title')}
+              </TableHead>
+              <TableHead className="w-[25%]">
+                {t('jobs.table.company')}
+              </TableHead>
+              <TableHead className="w-[15%] text-center">
+                {t('jobs.table.applyType')}
+              </TableHead>
+              <TableHead className="w-[15%] text-center">
+                {t('jobs.table.savedAt')}
+              </TableHead>
+              <TableHead className="w-[10%] pe-6 text-center">
+                {t('jobs.table.link')}
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.map((job) => (
+              <TableRow key={job.id}>
+                <TableCell className="ps-6 font-bold">
+                  <Tooltip>
+                    <TooltipTrigger className="block max-w-full truncate text-start capitalize">
+                      {job.title}
+                    </TooltipTrigger>
+                    <TooltipContent side="top">{job.title}</TooltipContent>
+                  </Tooltip>
+                </TableCell>
+                <TableCell className="truncate capitalize">
+                  {job.company}
+                </TableCell>
+                <TableCell className="text-center">
+                  <Badge
+                    variant={
+                      job.apply_type === 'external' ? 'outline' : 'default'
+                    }
+                    className={
+                      job.apply_type === 'easy_apply'
+                        ? 'border-primary/30 bg-primary/15 text-indigo-300'
+                        : undefined
+                    }
+                  >
+                    {t(`jobs.applyTypes.${job.apply_type}`)}
+                  </Badge>
+                </TableCell>
+                <TableCell className="text-center text-muted-foreground">
+                  {formatDate(job.saved_at)}
+                </TableCell>
+                <TableCell className="pe-6 text-center">
+                  <Button
+                    nativeButton={false}
+                    variant="ghost"
+                    size="icon"
+                    className="text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                    render={
+                      <a href={job.url} target="_blank" rel="noreferrer" />
+                    }
+                    aria-label={t('jobs.table.openLink')}
+                  >
+                    <ExternalLink />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </ShadcnTable>
+      </div>
+    </TooltipProvider>
+  );
+}
+
+export default Table;

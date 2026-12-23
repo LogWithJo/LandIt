@@ -2,6 +2,9 @@ import { supabase } from '@/shared/api/supabase';
 import {
   GetJobsParams,
   GetJobsResult,
+  JobFilterCount,
+  jobSchema,
+  stageSchema,
   jobsResponseSchema,
 } from '../model/jobs.schema';
 import { reportError } from '@/shared/lib/errors';
@@ -14,7 +17,7 @@ function reportAndThrow(error: unknown): never {
 export async function getJobs({
   stage,
   offset = 0,
-  limit = 20,
+  limit = 10,
 }: GetJobsParams): Promise<GetJobsResult> {
   if (!supabase) {
     return reportAndThrow(new Error('Supabase is not configured'));
@@ -26,7 +29,7 @@ export async function getJobs({
     .from('jobs')
     .select('*', { count: 'exact' })
     .eq('stage', stage)
-    .order('created_at', { ascending: false })
+    .order('saved_at', { ascending: false })
     .range(from, to);
 
   if (error) {
@@ -43,4 +46,27 @@ export async function getJobs({
   }
 
   return parsedResponse.data;
+}
+
+export async function getJobFilterCounts(): Promise<JobFilterCount[]> {
+  if (!supabase) {
+    return reportAndThrow(new Error('Supabase is not configured'));
+  }
+
+  const { data, error } = await supabase.from('jobs').select('*');
+
+  if (error) {
+    return reportAndThrow(error);
+  }
+
+  const parsedJobs = jobSchema.array().safeParse(data ?? []);
+
+  if (!parsedJobs.success) {
+    return reportAndThrow(new Error('Invalid jobs response'));
+  }
+
+  return stageSchema.options.map((stage) => ({
+    stage,
+    count: parsedJobs.data.filter((job) => job.stage === stage).length,
+  }));
 }

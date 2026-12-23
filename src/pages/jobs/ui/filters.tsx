@@ -1,0 +1,68 @@
+import { Link, useLoaderData, useSearch } from '@tanstack/react-router';
+import { jobFilters, type Filter } from '@/pages/jobs/model/filters';
+import { Button } from '@/shared/ui/button';
+import { Badge } from '@/shared/ui/badge';
+import { cn } from '@/shared/lib/utils';
+
+function Filters() {
+  const { stage } = useSearch({ from: '/_authenticated/_app/jobs/' });
+  const activeFilter: Filter = stage ?? 'all';
+  const { filterCounts } = useLoaderData({
+    from: '/_authenticated/_app/jobs/',
+  });
+
+  return (
+    <div
+      className="flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-border/60 bg-muted/50 p-1"
+      role="group"
+      aria-label="Job filters"
+    >
+      {jobFilters.map((filter) => {
+        const isActive = activeFilter === filter.value;
+        const count =
+          filterCounts.find(
+            ({ stage: filterStage }) => filterStage === filter.value,
+          )?.count ?? 0;
+
+        return (
+          <Button
+            key={filter.value}
+            nativeButton={false}
+            size="sm"
+            variant="ghost"
+            render={
+              <Link
+                to="."
+                search={(current) => ({
+                  ...current,
+                  stage: filter.value,
+                  offset: 0,
+                })}
+                replace
+                preload="intent"
+                aria-current={isActive ? 'page' : undefined}
+              />
+            }
+            className={cn(
+              'h-8 flex-1 shrink-0 items-center gap-2 rounded-md px-3 text-base font-medium whitespace-nowrap transition-all duration-150',
+              isActive
+                ? 'border-primary/40 bg-card text-foreground shadow-sm ring-1 ring-border/50 hover:bg-card hover:text-foreground'
+                : 'text-muted-foreground hover:bg-background/50 hover:text-foreground',
+            )}
+          >
+            <filter.icon data-icon="inline-start" aria-hidden="true" />
+            {filter.label}
+            <Badge
+              variant="secondary"
+              className="rounded-full bg-muted px-1.5 py-0.5 text-[11px] tabular-nums"
+            >
+              {count}
+            </Badge>
+          </Button>
+        );
+      })}
+    </div>
+  );
+}
+
+export default Filters;

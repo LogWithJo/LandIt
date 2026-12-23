@@ -1,19 +1,53 @@
-import z from 'zod';
+import { z } from 'zod';
 
-export type JobStage = 'saved' | 'interview' | 'applied' | 'offer';
+export const applyTypeSchema = z.enum(['easy_apply', 'external']);
+export const stageSchema = z.enum(['saved', 'applied', 'interview', 'offer']);
+export const outcomeSchema = z.enum([
+  'pending',
+  'rejected',
+  'no_response',
+  'accepted',
+  'declined',
+]);
 
-export type GetJobsParams = {
-  stage: JobStage;
-  offset?: number;
-  limit?: number;
-};
+export const jobSchema = z.object({
+  id: z.number().int(),
+  user_id: z.string().uuid(),
+  title: z.string().min(1, 'Title is required'),
+  company: z.string().min(1, 'Company is required'),
+  description: z.string().nullable(),
+  url: z.string().url('Must be a valid URL'),
+  apply_type: applyTypeSchema,
+  stage: stageSchema,
+  saved_at: z.string(),
+  outcome: outcomeSchema,
+});
 
-export type GetJobsResult = {
-  data: unknown[];
-  count: number;
-};
+export const createJobSchema = jobSchema.omit({
+  id: true,
+  user_id: true,
+  saved_at: true,
+});
+
+export const updateJobSchema = createJobSchema.partial();
+
+export const jobsSearchSchema = z.object({
+  stage: stageSchema.default('saved'),
+  offset: z.coerce.number().int().min(0).default(0),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+});
 
 export const jobsResponseSchema = z.object({
-  data: z.array(z.record(z.string(), z.unknown())),
+  data: z.array(jobSchema),
   count: z.number().int().nonnegative(),
 });
+
+export type ApplyType = z.infer<typeof applyTypeSchema>;
+export type Stage = z.infer<typeof stageSchema>;
+export type Outcome = z.infer<typeof outcomeSchema>;
+export type Job = z.infer<typeof jobSchema>;
+export type CreateJobInput = z.infer<typeof createJobSchema>;
+export type UpdateJobInput = z.infer<typeof updateJobSchema>;
+export type GetJobsParams = z.infer<typeof jobsSearchSchema>;
+export type GetJobsResult = z.infer<typeof jobsResponseSchema>;
+export type JobFilterCount = { stage: Stage; count: number };
