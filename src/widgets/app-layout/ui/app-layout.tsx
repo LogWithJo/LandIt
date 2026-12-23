@@ -178,7 +178,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
     <TooltipProvider>
       <SidebarProvider>
         <AppSidebar />
-
         <SidebarInset>
           <main className="p-4">{children}</main>
         </SidebarInset>

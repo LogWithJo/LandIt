@@ -12,10 +12,24 @@ import {
 export const router = createRouter({
   routeTree,
   context: { queryClient },
-  defaultPreload: 'intent',
   defaultPendingComponent: PendingState,
   defaultErrorComponent: ErrorState,
   defaultNotFoundComponent: NotFoundState,
+
+  // 1. Preload data & code when hovering or focusing links
+  defaultPreload: 'intent',
+  defaultPreloadDelay: 50,
+
+  // 2. Let TanStack Query own caching (prevents double-caching conflicts)
+  defaultPreloadStaleTime: 0,
+
+  // 3. Better UX for pending/loading transitions
+  defaultPendingMs: 300, // Wait 300ms before showing spinner (avoids flash on fast loads)
+  defaultPendingMinMs: 200, // If spinner shows, keep it for at least 200ms (smooth)
+
+  // 4. Scroll & URL behavior
+  scrollRestoration: true,
+  defaultStructuralSharing: true, // Prevents unnecessary re-renders when search params update
 });
 
 let sessionLossRedirecting = false;
@@ -44,3 +58,9 @@ supabase?.auth.onAuthStateChange((event) => {
 
   void router.invalidate();
 });
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
