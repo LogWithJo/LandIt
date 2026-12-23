@@ -1,8 +1,8 @@
 {
-  "name": "vite-tanstack-fsd-template",
+  "name": "landit",
   "type": "module",
   "version": "1.0.0",
-  "description": "Production-ready Vite React TanStack FSD template",
+  "description": "Track job applications, interview stages, and compare offers in one place.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -20,8 +20,22 @@
       "prettier --write"
     ]
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "job-tracker",
+    "offer-comparison",
+    "application-pipeline",
+    "career-analytics",
+    "react",
+    "typescript",
+    "supabase",
+    "tanstack-router",
+    "tanstack-query",
+    "tailwindcss"
+  ],
+  "author": {
+    "name": "Youssef Ashraf",
+    "url": "https://github.com/LogWithJo"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=22.19.0",
