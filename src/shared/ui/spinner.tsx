@@ -1,22 +1,12 @@
 import { cn } from 'cn';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { Loading03Icon } from '@hugeicons/core-free-icons';
-import { useTranslation } from 'react-i18next';
+import { Loader2Icon } from 'lucide-react';
 
-function Spinner({
-  className,
-  strokeWidth: _strokeWidth,
-  ...props
-}: React.ComponentProps<'svg'>) {
-  const { t } = useTranslation();
-  void _strokeWidth;
+function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
   return (
-    <HugeiconsIcon
-      icon={Loading03Icon}
-      strokeWidth={2}
+    <Loader2Icon
       data-slot="spinner"
       role="status"
-      aria-label={t('states.loading')}
+      aria-label="Loading"
       className={cn('size-4 animate-spin', className)}
       {...props}
     />
