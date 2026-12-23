@@ -1,8 +1,16 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Languages, Laptop, Moon, Palette, Sun, UserRound } from 'lucide-react';
+import {
+  Languages,
+  Laptop,
+  LogOut,
+  Moon,
+  Palette,
+  Sun,
+  UserRound,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { getSession } from '@/shared/api/auth';
+import { getSession, signOut } from '@/shared/api/auth';
 import { getTheme, setTheme, themes } from '@/shared/config/theme';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
@@ -49,10 +57,18 @@ export function SettingsPage() {
             <AvatarImage src={user?.user_metadata.avatar_url} alt={name} />
             <AvatarFallback>{name.charAt(0)}</AvatarFallback>
           </Avatar>
-          <div>
-            <p className="font-medium tracking-tight">{name}</p>
-            <p className="text-muted-foreground text-sm">{email}</p>
+          <div className="min-w-0">
+            <p className="truncate font-medium tracking-tight">{name}</p>
+            <p className="truncate text-muted-foreground text-sm">{email}</p>
           </div>
+          <Button
+            className="ms-auto shrink-0"
+            variant="destructive"
+            onClick={() => void signOut()}
+          >
+            <LogOut aria-hidden="true" className="size-4" />
+            {t('auth.signOut')}
+          </Button>
         </CardContent>
       </Card>
 
