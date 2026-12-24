@@ -17,6 +17,7 @@ import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
 import { Route as AuthenticatedJobsNewRouteImport } from './routes/_authenticated/jobs/new'
 import { Route as AuthenticatedAppJobsIndexRouteImport } from './routes/_authenticated/_app/jobs/index'
+import { Route as AuthenticatedJobsJobIdApplyRouteImport } from './routes/_authenticated/jobs/$jobId.apply'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -59,6 +60,12 @@ const AuthenticatedAppJobsIndexRoute =
     path: '/jobs/',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedJobsJobIdApplyRoute =
+  AuthenticatedJobsJobIdApplyRouteImport.update({
+    id: '/jobs/$jobId/apply',
+    path: '/jobs/$jobId/apply',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/jobs/new': typeof AuthenticatedJobsNewRoute
+  '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/jobs/': typeof AuthenticatedAppJobsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/jobs/new': typeof AuthenticatedJobsNewRoute
+  '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/jobs': typeof AuthenticatedAppJobsIndexRoute
 }
 export interface FileRoutesById {
@@ -85,14 +94,28 @@ export interface FileRoutesById {
   '/_authenticated/_app/dashboard': typeof AuthenticatedAppDashboardRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/jobs/new': typeof AuthenticatedJobsNewRoute
+  '/_authenticated/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/_authenticated/_app/jobs/': typeof AuthenticatedAppJobsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/login' | '/dashboard' | '/settings' | '/jobs/new' | '/jobs/'
+    | '/'
+    | '/login'
+    | '/dashboard'
+    | '/settings'
+    | '/jobs/new'
+    | '/jobs/$jobId/apply'
+    | '/jobs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/dashboard' | '/settings' | '/jobs/new' | '/jobs'
+  to:
+    | '/'
+    | '/login'
+    | '/dashboard'
+    | '/settings'
+    | '/jobs/new'
+    | '/jobs/$jobId/apply'
+    | '/jobs'
   id:
     | '__root__'
     | '/'
@@ -102,6 +125,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_app/dashboard'
     | '/_authenticated/_app/settings'
     | '/_authenticated/jobs/new'
+    | '/_authenticated/jobs/$jobId/apply'
     | '/_authenticated/_app/jobs/'
   fileRoutesById: FileRoutesById
 }
@@ -169,6 +193,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppJobsIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/jobs/$jobId/apply': {
+      id: '/_authenticated/jobs/$jobId/apply'
+      path: '/jobs/$jobId/apply'
+      fullPath: '/jobs/$jobId/apply'
+      preLoaderRoute: typeof AuthenticatedJobsJobIdApplyRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -190,11 +221,13 @@ const AuthenticatedAppRouteWithChildren =
 interface AuthenticatedRouteChildren {
   AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
   AuthenticatedJobsNewRoute: typeof AuthenticatedJobsNewRoute
+  AuthenticatedJobsJobIdApplyRoute: typeof AuthenticatedJobsJobIdApplyRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
   AuthenticatedJobsNewRoute: AuthenticatedJobsNewRoute,
+  AuthenticatedJobsJobIdApplyRoute: AuthenticatedJobsJobIdApplyRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
