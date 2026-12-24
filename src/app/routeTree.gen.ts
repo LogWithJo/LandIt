@@ -15,6 +15,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_app'
 import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authenticated/_app/dashboard'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
+import { Route as AuthenticatedJobsJobIdRouteImport } from './routes/_authenticated/jobs/$jobId'
 import { Route as AuthenticatedJobsNewRouteImport } from './routes/_authenticated/jobs/new'
 import { Route as AuthenticatedAppJobsIndexRouteImport } from './routes/_authenticated/_app/jobs/index'
 import { Route as AuthenticatedJobsJobIdApplyRouteImport } from './routes/_authenticated/jobs/$jobId.apply'
@@ -49,6 +50,11 @@ const AuthenticatedAppSettingsRoute =
     path: '/settings',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedJobsJobIdRoute = AuthenticatedJobsJobIdRouteImport.update({
+  id: '/jobs/$jobId',
+  path: '/jobs/$jobId',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedJobsNewRoute = AuthenticatedJobsNewRouteImport.update({
   id: '/jobs/new',
   path: '/jobs/new',
@@ -62,9 +68,9 @@ const AuthenticatedAppJobsIndexRoute =
   } as any)
 const AuthenticatedJobsJobIdApplyRoute =
   AuthenticatedJobsJobIdApplyRouteImport.update({
-    id: '/jobs/$jobId/apply',
-    path: '/jobs/$jobId/apply',
-    getParentRoute: () => AuthenticatedRoute,
+    id: '/apply',
+    path: '/apply',
+    getParentRoute: () => AuthenticatedJobsJobIdRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
+  '/jobs/$jobId': typeof AuthenticatedJobsJobIdRouteWithChildren
   '/jobs/new': typeof AuthenticatedJobsNewRoute
   '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/jobs/': typeof AuthenticatedAppJobsIndexRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
+  '/jobs/$jobId': typeof AuthenticatedJobsJobIdRouteWithChildren
   '/jobs/new': typeof AuthenticatedJobsNewRoute
   '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/jobs': typeof AuthenticatedAppJobsIndexRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/_authenticated/_app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/_app/dashboard': typeof AuthenticatedAppDashboardRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
+  '/_authenticated/jobs/$jobId': typeof AuthenticatedJobsJobIdRouteWithChildren
   '/_authenticated/jobs/new': typeof AuthenticatedJobsNewRoute
   '/_authenticated/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/_authenticated/_app/jobs/': typeof AuthenticatedAppJobsIndexRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/dashboard'
     | '/settings'
+    | '/jobs/$jobId'
     | '/jobs/new'
     | '/jobs/$jobId/apply'
     | '/jobs/'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/dashboard'
     | '/settings'
+    | '/jobs/$jobId'
     | '/jobs/new'
     | '/jobs/$jobId/apply'
     | '/jobs'
@@ -124,6 +135,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_app'
     | '/_authenticated/_app/dashboard'
     | '/_authenticated/_app/settings'
+    | '/_authenticated/jobs/$jobId'
     | '/_authenticated/jobs/new'
     | '/_authenticated/jobs/$jobId/apply'
     | '/_authenticated/_app/jobs/'
@@ -179,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppSettingsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/jobs/$jobId': {
+      id: '/_authenticated/jobs/$jobId'
+      path: '/jobs/$jobId'
+      fullPath: '/jobs/$jobId'
+      preLoaderRoute: typeof AuthenticatedJobsJobIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/jobs/new': {
       id: '/_authenticated/jobs/new'
       path: '/jobs/new'
@@ -195,10 +214,10 @@ declare module '@tanstack/react-router' {
     }
     '/_authenticated/jobs/$jobId/apply': {
       id: '/_authenticated/jobs/$jobId/apply'
-      path: '/jobs/$jobId/apply'
+      path: '/apply'
       fullPath: '/jobs/$jobId/apply'
       preLoaderRoute: typeof AuthenticatedJobsJobIdApplyRouteImport
-      parentRoute: typeof AuthenticatedRoute
+      parentRoute: typeof AuthenticatedJobsJobIdRoute
     }
   }
 }
@@ -218,16 +237,30 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
 const AuthenticatedAppRouteWithChildren =
   AuthenticatedAppRoute._addFileChildren(AuthenticatedAppRouteChildren)
 
+interface AuthenticatedJobsJobIdRouteChildren {
+  AuthenticatedJobsJobIdApplyRoute: typeof AuthenticatedJobsJobIdApplyRoute
+}
+
+const AuthenticatedJobsJobIdRouteChildren: AuthenticatedJobsJobIdRouteChildren =
+  {
+    AuthenticatedJobsJobIdApplyRoute: AuthenticatedJobsJobIdApplyRoute,
+  }
+
+const AuthenticatedJobsJobIdRouteWithChildren =
+  AuthenticatedJobsJobIdRoute._addFileChildren(
+    AuthenticatedJobsJobIdRouteChildren,
+  )
+
 interface AuthenticatedRouteChildren {
   AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
+  AuthenticatedJobsJobIdRoute: typeof AuthenticatedJobsJobIdRouteWithChildren
   AuthenticatedJobsNewRoute: typeof AuthenticatedJobsNewRoute
-  AuthenticatedJobsJobIdApplyRoute: typeof AuthenticatedJobsJobIdApplyRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
+  AuthenticatedJobsJobIdRoute: AuthenticatedJobsJobIdRouteWithChildren,
   AuthenticatedJobsNewRoute: AuthenticatedJobsNewRoute,
-  AuthenticatedJobsJobIdApplyRoute: AuthenticatedJobsJobIdApplyRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

@@ -101,6 +101,33 @@
       "openLink": "فتح الرابط"
     },
     "applyTypes": { "easy_apply": "تقديم سريع", "external": "خارجي" },
+    "stages": {
+      "saved": "محفوظة",
+      "applied": "تم التقديم",
+      "interview": "مقابلة",
+      "offer": "عرض"
+    },
+    "outcomes": {
+      "pending": "قيد الانتظار",
+      "rejected": "مرفوض",
+      "no_response": "لا يوجد رد",
+      "accepted": "مقبول",
+      "declined": "مرفوض"
+    },
+    "detail": {
+      "back": "العودة إلى الوظائف",
+      "savedOn": "تم الحفظ {{date}}",
+      "applyNow": "تقديم الآن",
+      "openSource": "فتح على LinkedIn",
+      "description": "وصف الوظيفة",
+      "noDescription": "لا يوجد وصف متاح.",
+      "applicationStatus": "حالة التقديم",
+      "stage": "المرحلة",
+      "outcome": "النتيجة",
+      "timeline": "الخط الزمني",
+      "applyMethod": "طريقة التقديم",
+      "sourceLink": "رابط المصدر"
+    },
     "empty": {
       "title": "لا توجد وظائف بعد",
       "description": "أضف أول وظيفة لبدء متابعة طلبات التقديم الخاصة بك.",
