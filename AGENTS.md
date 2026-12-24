@@ -47,4 +47,10 @@ Rules:
 - Rely on Supabase automatic token refresh. On `SIGNED_OUT`, clear cached user data and redirect from authenticated routes once; preserve the current path for session loss, not manual logout.
 - Retry only temporary query failures. Keep background refetch errors visible without duplicating an inline error and toast.
 - Validate environment, URL search parameters, form input, and external data with Zod; show form field errors beside their fields.
-- Handle OAuth callback errors, route/root failures, unhandled rejections, offline state, and failed deployment chunks without reload loops. User-facing error text must use translation keys in both locales.
+- Handle OAuth callback errors, route/root failures, unhandled rejections, offline state, and failed deployment chunks without
+  reload loops. User-facing error text must use translation keys in both locales.
+
+## Git Commit Workflow
+
+- When the user says "commit", "smart commit", or "push to github", always follow the instructions in `.agents/skills/smart-commit/SKILL.md`.
+- Never commit directly without running the naming, architecture, and bug audit first.
