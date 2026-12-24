@@ -1,5 +1,5 @@
 import JobsPage from '@/pages/jobs/ui/jobs-page';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, stripSearchParams } from '@tanstack/react-router';
 import {
   jobFilterCountsQueryOptions,
   jobsQueryOptions,
@@ -8,6 +8,7 @@ import {
   type JobFilterCount,
   jobsSearchSchema,
   type GetJobsResult,
+  defaultJobsSearch,
 } from '@/entities/jobs/model/jobs.schema';
 import { reportError } from '@/shared/lib/errors';
 
@@ -18,6 +19,9 @@ export const Route = createFileRoute('/_authenticated/_app/jobs/')({
     offset: search.offset,
     limit: search.limit,
   }),
+  search: {
+    middlewares: [stripSearchParams(defaultJobsSearch)],
+  },
   loader: async ({
     context,
     deps,

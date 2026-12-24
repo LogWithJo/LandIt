@@ -45,6 +45,12 @@ export const jobsSearchSchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
+export const defaultJobsSearch: z.infer<typeof jobsSearchSchema> = {
+  stage: 'saved',
+  limit: 20,
+  offset: 0,
+};
+
 export const jobsResponseSchema = z.object({
   data: z.array(jobSchema),
   count: z.number().int().nonnegative(),
