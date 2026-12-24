@@ -100,6 +100,33 @@
       "openLink": "Open link"
     },
     "applyTypes": { "easy_apply": "Easy Apply", "external": "External" },
+    "stages": {
+      "saved": "Saved",
+      "applied": "Applied",
+      "interview": "Interview",
+      "offer": "Offer"
+    },
+    "outcomes": {
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "no_response": "No response",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    },
+    "detail": {
+      "back": "Back to Jobs",
+      "savedOn": "Saved {{date}}",
+      "applyNow": "Apply Now",
+      "openSource": "Open on LinkedIn",
+      "description": "Job Description",
+      "noDescription": "No description available.",
+      "applicationStatus": "Application Status",
+      "stage": "Stage",
+      "outcome": "Outcome",
+      "timeline": "Timeline",
+      "applyMethod": "Apply Method",
+      "sourceLink": "Source Link"
+    },
     "empty": {
       "title": "No jobs yet",
       "description": "Add your first job to start tracking your applications.",

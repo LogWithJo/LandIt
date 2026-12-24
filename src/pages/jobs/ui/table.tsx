@@ -1,4 +1,9 @@
-import { Link, useLoaderData, useSearch } from '@tanstack/react-router';
+import {
+  Link,
+  useLoaderData,
+  useNavigate,
+  useSearch,
+} from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
 import {
@@ -22,6 +27,7 @@ import NoJobs from './no-jobs';
 function Table() {
   const { data } = useLoaderData({ from: '/_authenticated/_app/jobs/' });
   const { stage } = useSearch({ from: '/_authenticated/_app/jobs/' });
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const isSavedTab = stage === 'saved';
 
@@ -65,7 +71,38 @@ function Table() {
           </TableHeader>
           <TableBody>
             {data.map((job) => (
-              <TableRow key={job.id}>
+              <TableRow
+                key={job.id}
+                role="link"
+                tabIndex={0}
+                className="cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                onClick={(event) => {
+                  if (
+                    event.target instanceof HTMLElement &&
+                    event.target.closest('a, button')
+                  ) {
+                    return;
+                  }
+                  void navigate({
+                    to: '/jobs/$jobId',
+                    params: { jobId: String(job.id) },
+                  });
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return;
+                  if (
+                    event.target instanceof HTMLElement &&
+                    event.target.closest('a, button')
+                  ) {
+                    return;
+                  }
+                  event.preventDefault();
+                  void navigate({
+                    to: '/jobs/$jobId',
+                    params: { jobId: String(job.id) },
+                  });
+                }}
+              >
                 <TableCell className="ps-6 font-bold">
                   <Tooltip>
                     <TooltipTrigger className="block max-w-full truncate text-start capitalize">
