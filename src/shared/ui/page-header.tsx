@@ -20,7 +20,7 @@ export function PageHeader({
   const { t } = useTranslation();
 
   return (
-    <header className="flex min-h-14 items-center gap-4 border-b px-4 py-2">
+    <header className="flex min-h-14 items-center gap-4 border-b border-border/60 px-4 py-2 pb-4">
       {showSidebarTrigger && <SidebarTrigger />}
       <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
         <div className="min-w-0">
@@ -32,7 +32,11 @@ export function PageHeader({
           </p>
         </div>
         {showNewJob && (
-          <Button className="shrink-0 gap-2" render={<Link to="/jobs/new" />}>
+          <Button
+            nativeButton={false}
+            className="shrink-0 gap-2"
+            render={<Link to="/jobs/new" />}
+          >
             <Plus aria-hidden="true" />
             {t('nav.newJob')}
           </Button>
