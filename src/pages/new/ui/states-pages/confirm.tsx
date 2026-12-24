@@ -3,23 +3,35 @@ import { ArrowLeft, Check, ExternalLink } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import type { AiParsedJob } from '@/entities/jobs/model/jobs.schema';
-function getTemporaryJob(): AiParsedJob | null {
-  return null;
-}
+import { useAddJob } from '@/features/add-job/api/add-job.queries';
+import { useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
+import { Alert, AlertDescription } from '@/shared/ui/alert';
+import { normalizeError, type ErrorMessageKey } from '@/shared/lib/errors';
 
-function Confirm() {
+function Confirm({
+  aiOutput: job,
+  editaiOutput,
+  onBack,
+}: {
+  aiOutput: AiParsedJob | null;
+  editaiOutput: () => void;
+  onBack: () => void;
+}) {
   const { t } = useTranslation();
-  const job = getTemporaryJob();
+  const newJob = useAddJob();
+  const navigate = useNavigate();
+  const [errorKey, setErrorKey] = useState<ErrorMessageKey | null>(null);
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-sm font-medium text-primary">
           <Check aria-hidden="true" />
-          <span>{t('newJob.validJson')}</span>
+          <span className="text-emerald-400">{t('newJob.validJson')}</span>
         </div>
-        <Button type="button" variant="outline">
-          {t('newJob.edit')}
+        <Button type="button" variant="outline" onClick={editaiOutput}>
+          {t('newJob.editJson')}
         </Button>
       </div>
       <div className="rounded-lg border border-border/60 p-5">
@@ -51,16 +63,52 @@ function Confirm() {
           )}
         </p>
         <div className="my-4 border-t border-border/60" />
-        <p className="text-sm leading-6 text-muted-foreground">
+        <p className="subtle-scrollbar max-h-60 overflow-y-auto pe-2 whitespace-pre-line text-sm leading-6 text-muted-foreground">
           {job?.description ?? t('newJob.noDescription')}
         </p>
       </div>
-      <div className="flex items-center justify-between gap-3">
-        <Button type="button" variant="outline">
+      {errorKey && (
+        <Alert variant="destructive">
+          <AlertDescription>{t(errorKey)}</AlertDescription>
+        </Alert>
+      )}
+      <p className="text-sm text-muted-foreground">
+        {t('newJob.saveDefaults')}
+      </p>
+      <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-4">
+        <Button type="button" variant="ghost" onClick={onBack}>
           <ArrowLeft data-icon="inline-start" aria-hidden="true" />
           {t('newJob.back')}
         </Button>
-        <Button type="button">
+        <span className="text-sm text-muted-foreground">
+          {t('newJob.stepProgress', { current: 3, total: 3 })}
+        </span>
+        <Button
+          type="button"
+          onClick={() => {
+            if (job) {
+              setErrorKey(null);
+              newJob.mutate(
+                {
+                  title: job.title,
+                  company: job.company,
+                  desc: job.description,
+                  url: job.url,
+                  apply_type: job.apply_type,
+                },
+                {
+                  onSuccess: () => {
+                    navigate({ to: '/jobs' });
+                  },
+                  onError: (error) => {
+                    setErrorKey(normalizeError(error).messageKey);
+                  },
+                },
+              );
+            }
+          }}
+          disabled={!job || newJob.isPending}
+        >
           <Check data-icon="inline-start" aria-hidden="true" />
           {t('newJob.saveToJobs')}
         </Button>

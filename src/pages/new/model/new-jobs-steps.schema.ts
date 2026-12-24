@@ -8,22 +8,41 @@ export const NEW_JOB_STEPS = [
 
 export type NewJobStep = (typeof NEW_JOB_STEPS)[number]['id'];
 
+export type NewJobAction =
+  | {
+      type: 'capture.continue';
+      rawText: string;
+      jobUrl: string;
+    }
+  | {
+      type: 'aiParse.continue';
+      aiOutput: AiParsedJob;
+    }
+  | {
+      type: 'aiParse.back';
+    }
+  | {
+      type: 'confirm.back';
+    }
+  | {
+      type: 'edit-ai-output';
+      aiOutput: AiParsedJob;
+    }
+  | {
+      type: 'edit-ai-output.confirm';
+      step: 2;
+    };
+
 export type NewJobState = {
   step: NewJobStep;
-  rawText: string;
   jobUrl: string;
+  rawText: string;
   aiOutput: AiParsedJob | null;
 };
 
-export type NewJobAction =
-  | { type: 'capture.updated'; rawText: string; jobUrl: string }
-  | { type: 'capture.confirmed' }
-  | { type: 'ai-output.confirmed'; output: AiParsedJob }
-  | { type: 'edit-ai-output' };
-
 export const initialState: NewJobState = {
   step: 1,
-  rawText: '',
   jobUrl: '',
+  rawText: '',
   aiOutput: null,
 };

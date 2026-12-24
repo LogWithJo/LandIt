@@ -4,8 +4,7 @@ import { cn } from 'cn';
 import { Button } from '@/shared/ui/button';
 import { NEW_JOB_STEPS, type NewJobStep } from '../model/new-jobs-steps.schema';
 
-function NewJobPageHeader() {
-  const pageStep: NewJobStep = 1;
+function NewJobPageHeader({ pageStep }: { pageStep: NewJobStep }) {
   return (
     <header className="sticky top-0 z-10 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex min-h-14 max-w-5xl items-center justify-between gap-4 px-4">
