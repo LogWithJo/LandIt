@@ -23,6 +23,14 @@ export const jobSchema = z.object({
   outcome: outcomeSchema,
 });
 
+export const aiParsedJobSchema = z.object({
+  title: z.string().trim().min(1, 'Title is required'),
+  company: z.string().trim().min(1, 'Company is required'),
+  description: z.string().trim().min(1, 'Description is required'),
+  url: z.string().trim().url('Must be a valid URL'),
+  apply_type: applyTypeSchema,
+});
+
 export const createJobSchema = jobSchema.omit({
   id: true,
   user_id: true,
@@ -42,6 +50,7 @@ export const jobsResponseSchema = z.object({
   count: z.number().int().nonnegative(),
 });
 
+export type AiParsedJob = z.infer<typeof aiParsedJobSchema>;
 export type ApplyType = z.infer<typeof applyTypeSchema>;
 export type Stage = z.infer<typeof stageSchema>;
 export type Outcome = z.infer<typeof outcomeSchema>;

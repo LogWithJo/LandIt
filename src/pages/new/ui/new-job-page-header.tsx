@@ -2,15 +2,10 @@ import { Link } from '@tanstack/react-router';
 import { ArrowLeft, Check } from 'lucide-react';
 import { cn } from 'cn';
 import { Button } from '@/shared/ui/button';
-import { NEW_JOB_STEPS, type NewJobStep } from './new-job-page';
+import { NEW_JOB_STEPS, type NewJobStep } from '../model/new-jobs-steps.schema';
 
-function NewJobPageHeader({
-  pageStep,
-  setPageStep,
-}: {
-  pageStep: NewJobStep;
-  setPageStep: (step: NewJobStep) => void;
-}) {
+function NewJobPageHeader() {
+  const pageStep: NewJobStep = 1;
   return (
     <header className="sticky top-0 z-10 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex min-h-14 max-w-5xl items-center justify-between gap-4 px-4">
@@ -34,7 +29,7 @@ function NewJobPageHeader({
                 <button
                   type="button"
                   disabled={locked}
-                  onClick={() => passed && setPageStep(item.id)}
+                  onClick={() => undefined}
                   className={cn(
                     'flex items-center gap-2 rounded-md px-1 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     live && 'opacity-100',
