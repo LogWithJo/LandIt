@@ -2,7 +2,38 @@ import { createClient } from '@supabase/supabase-js';
 import { env } from '../config/env';
 export type Database = {
   public: {
-    Tables: Record<string, never>;
+    Tables: {
+      jobs: {
+        Row: {
+          id: number;
+          user_id: string;
+          title: string;
+          company: string;
+          description: string | null;
+          url: string;
+          apply_type: 'easy_apply' | 'external';
+          stage: 'saved' | 'applied' | 'interview' | 'offer';
+          saved_at: string;
+          outcome:
+            'pending' | 'rejected' | 'no_response' | 'accepted' | 'declined';
+        };
+        Insert: {
+          id?: number;
+          user_id?: string;
+          title: string;
+          company: string;
+          description?: string | null;
+          url: string;
+          apply_type: 'easy_apply' | 'external';
+          stage?: 'saved' | 'applied' | 'interview' | 'offer';
+          saved_at?: string;
+          outcome?:
+            'pending' | 'rejected' | 'no_response' | 'accepted' | 'declined';
+        };
+        Update: Partial<Database['public']['Tables']['jobs']['Insert']>;
+        Relationships: [];
+      };
+    };
     Views: Record<string, never>;
     Functions: Record<string, never>;
     Enums: Record<string, never>;
