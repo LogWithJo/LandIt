@@ -1,6 +1,8 @@
 import { supabase } from '@/shared/api/supabase';
+import i18n from '@/shared/config/i18n';
 import { reportError } from '@/shared/lib/errors';
 import { jobSchema, type Job } from '@/entities/jobs/model/jobs.schema';
+import { toast } from 'sonner';
 import { addJobSchema, type AddJobInput } from '../model/add-job.schema';
 
 function reportAndThrow(error: unknown): never {
@@ -50,6 +52,9 @@ export async function addJob(props: AddJobInput): Promise<Job> {
     .single();
 
   if (error) {
+    if (error.code === '23505') {
+      toast.error(i18n.t('errors.duplicateNote'), { id: 'duplicate-note' });
+    }
     return reportAndThrow(error);
   }
 

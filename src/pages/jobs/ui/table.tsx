@@ -1,4 +1,4 @@
-import { useLoaderData } from '@tanstack/react-router';
+import { Link, useLoaderData, useSearch } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
 import {
@@ -21,7 +21,9 @@ import NoJobs from './no-jobs';
 
 function Table() {
   const { data } = useLoaderData({ from: '/_authenticated/_app/jobs/' });
+  const { stage } = useSearch({ from: '/_authenticated/_app/jobs/' });
   const { t, i18n } = useTranslation();
+  const isSavedTab = stage === 'saved';
 
   const formatDate = (date: string) =>
     new Intl.DateTimeFormat(i18n.language, {
@@ -54,6 +56,11 @@ function Table() {
               <TableHead className="w-[10%] pe-6 text-center">
                 {t('jobs.table.link')}
               </TableHead>
+              {isSavedTab && (
+                <TableHead className="w-[10%] pe-6 text-center">
+                  {t('jobs.table.apply')}
+                </TableHead>
+              )}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -101,6 +108,22 @@ function Table() {
                     <ExternalLink />
                   </Button>
                 </TableCell>
+                {isSavedTab && (
+                  <TableCell className="pe-6 text-center">
+                    <Button
+                      nativeButton={false}
+                      size="sm"
+                      render={
+                        <Link
+                          to="/jobs/$jobId/apply"
+                          params={{ jobId: String(job.id) }}
+                        />
+                      }
+                    >
+                      {t('jobs.table.apply')}
+                    </Button>
+                  </TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>

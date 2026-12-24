@@ -3,6 +3,7 @@ import {
   GetJobsParams,
   GetJobsResult,
   JobFilterCount,
+  type Job,
   jobSchema,
   stageSchema,
   jobsResponseSchema,
@@ -46,6 +47,34 @@ export async function getJobs({
   }
 
   return parsedResponse.data;
+}
+
+export async function getJob(jobId: string): Promise<Job> {
+  if (!supabase) {
+    return reportAndThrow(new Error('Supabase is not configured'));
+  }
+
+  const parsedJobId = Number(jobId);
+  if (!Number.isInteger(parsedJobId) || parsedJobId < 1) {
+    return reportAndThrow(new Error('Invalid job id'));
+  }
+
+  const { data, error } = await supabase
+    .from('jobs')
+    .select('*')
+    .eq('id', parsedJobId)
+    .single();
+
+  if (error) {
+    return reportAndThrow(error);
+  }
+
+  const parsedJob = jobSchema.safeParse(data);
+  if (!parsedJob.success) {
+    return reportAndThrow(new Error('Invalid job response'));
+  }
+
+  return parsedJob.data;
 }
 
 export async function getJobFilterCounts(): Promise<JobFilterCount[]> {

@@ -96,6 +96,7 @@
       "applyType": "Apply Type",
       "savedAt": "Saved At",
       "link": "Link",
+      "apply": "Apply",
       "openLink": "Open link"
     },
     "applyTypes": { "easy_apply": "Easy Apply", "external": "External" },
@@ -110,6 +111,7 @@
     "authentication": "Your session has expired. Please sign in again.",
     "validation": "Check the information and try again.",
     "notFound": "The requested item wasn't found.",
+    "duplicateNote": "This note already exists.",
     "network": "Connection problem. Check your internet and try again.",
     "temporary": "A temporary problem occurred. Please try again.",
     "generic": "Something went wrong. Please try again."
