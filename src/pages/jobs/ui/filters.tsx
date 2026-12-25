@@ -1,15 +1,15 @@
-import { Link, useLoaderData, useSearch } from '@tanstack/react-router';
+import { Link, useSearch } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
 import { jobFilters, type Filter } from '@/pages/jobs/model/filters';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { cn } from '@/shared/lib/utils';
+import { jobFilterCountsQueryOptions } from '@/entities/jobs/api/jobs.queries';
 
 function Filters() {
   const { stage } = useSearch({ from: '/_authenticated/_app/jobs/' });
   const activeFilter: Filter = stage ?? 'all';
-  const { filterCounts } = useLoaderData({
-    from: '/_authenticated/_app/jobs/',
-  });
+  const { data: filterCounts = [] } = useQuery(jobFilterCountsQueryOptions());
 
   return (
     <div

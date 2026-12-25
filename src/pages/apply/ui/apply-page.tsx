@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useLoaderData, useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate, useParams } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, LoaderCircle } from 'lucide-react';
 import { toast } from 'sonner';
@@ -9,9 +10,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { SuccessMsg } from '@/shared/ui/success-msg';
 import { useUpdateJob } from '@/features/update-job/api/update-job.query';
 import { reportError } from '@/shared/lib/errors';
+import { jobQueryOptions } from '@/entities/jobs/api/jobs.queries';
 
 function ApplyPage() {
-  const job = useLoaderData({ from: '/_authenticated/jobs/$jobId/apply' });
+  const { jobId } = useParams({ from: '/_authenticated/jobs/$jobId/apply' });
+  const { data: job } = useQuery(jobQueryOptions(jobId));
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [isSuccess, setIsSuccess] = useState(false);
@@ -36,6 +39,8 @@ function ApplyPage() {
     );
     return () => window.clearTimeout(timer);
   }, [isSuccess, navigate]);
+
+  if (!job) return null;
 
   const confirmApplication = () => {
     updateJob.mutate(

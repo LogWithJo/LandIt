@@ -7,12 +7,17 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/shared/ui/pagination';
-import { useLoaderData, useNavigate, useSearch } from '@tanstack/react-router';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
+import { jobsQueryOptions } from '@/entities/jobs/api/jobs.queries';
 
 export function JobsPagination() {
-  const { offset, limit } = useSearch({ from: '/_authenticated/_app/jobs/' });
-  const { count } = useLoaderData({ from: '/_authenticated/_app/jobs/' });
+  const { stage, offset, limit } = useSearch({
+    from: '/_authenticated/_app/jobs/',
+  });
+  const { data: jobs } = useQuery(jobsQueryOptions({ stage, offset, limit }));
   const navigate = useNavigate({ from: '/jobs/' });
+  const count = jobs?.count ?? 0;
   const currentPage = Math.floor(offset / limit) + 1;
   const totalPages = Math.ceil(count / limit);
 

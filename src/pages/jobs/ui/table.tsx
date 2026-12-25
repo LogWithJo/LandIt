@@ -1,4 +1,5 @@
-import { useLoaderData, useNavigate, useSearch } from '@tanstack/react-router';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
 import {
@@ -20,10 +21,13 @@ import { Badge } from '@/shared/ui/badge';
 import { ApplyButton } from '@/shared/ui/apply-button';
 import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
 import NoJobs from './no-jobs';
+import { jobsQueryOptions } from '@/entities/jobs/api/jobs.queries';
 
 function Table() {
-  const { data } = useLoaderData({ from: '/_authenticated/_app/jobs/' });
-  const { stage } = useSearch({ from: '/_authenticated/_app/jobs/' });
+  const search = useSearch({ from: '/_authenticated/_app/jobs/' });
+  const { data: jobs } = useQuery(jobsQueryOptions(search));
+  const data = jobs?.data ?? [];
+  const { stage } = search;
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const isSavedTab = stage === 'saved';

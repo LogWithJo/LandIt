@@ -1,4 +1,5 @@
-import { Link, useLoaderData } from '@tanstack/react-router';
+import { Link, useParams } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
@@ -8,10 +9,13 @@ import { ApplyButton } from '@/shared/ui/apply-button';
 import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
+import { jobQueryOptions } from '@/entities/jobs/api/jobs.queries';
 
 function JobPage() {
-  const job = useLoaderData({ from: '/_authenticated/jobs/$jobId' });
+  const { jobId } = useParams({ from: '/_authenticated/jobs/$jobId' });
+  const { data: job } = useQuery(jobQueryOptions(jobId));
   const { t, i18n } = useTranslation();
+  if (!job) return null;
   const formatDate = (date: string) =>
     new Intl.DateTimeFormat(i18n.language, {
       month: 'short',
