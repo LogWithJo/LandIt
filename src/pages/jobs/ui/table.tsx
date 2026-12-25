@@ -49,6 +49,19 @@ function AppliedJobActions({ jobId }: { jobId: number }) {
     <>
       <div className="flex flex-wrap justify-center gap-2">
         {/* Log interview is temporarily disabled until its detail flow is implemented. */}
+        -{' '}
+        {/*  <Button
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            void navigate({
+              to: '/jobs/$jobId/log-interview',
+              params: { jobId: String(jobId) },
+            })
+          }
+        >
+          {t('jobs.table.logInterview')}
+        </Button> */}{' '}
         <Button
           size="sm"
           variant="outline"

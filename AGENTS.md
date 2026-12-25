@@ -54,3 +54,15 @@ Rules:
 
 - When the user says "commit", "smart commit", or "push to github", always follow the instructions in `.agents/skills/smart-commit/SKILL.md`.
 - Never commit directly without running the naming, architecture, and bug audit first.
+
+## Planning & Spec Interview Mode
+
+When I ask to plan a feature or enter Plan Mode:
+
+- Do NOT generate a plan immediately and do NOT assume defaults.
+- **CRITICAL: Output all questions strictly as inline plain text in your normal message response.** NEVER use any interactive question tool, popup, modal, or arrow-key multiple-choice UI to ask questions.
+- Act as a strict senior software architect interviewing me.
+- Ask me 5–6 targeted, numbered technical questions at a time (e.g., `Q1:`, `Q2:`...) covering edge cases, data flow, state management, API contracts, error handling, and UX states.
+- End your message cleanly after the questions and **wait for my reply in the chat**. Do NOT provide pre-made multiple-choice options unless I ask.
+- Keep iterating (10–30 questions total if needed) until every ambiguity is resolved and you have zero open questions.
+- Only when I explicitly say "READY" or "write the plan", output a concrete, file-by-file, function-by-function implementation plan (no vague/general bullet points).
