@@ -10,7 +10,7 @@ import {
 } from '../model/jobs.schema';
 import { reportError } from '@/shared/lib/errors';
 
-function reportAndThrow(error: unknown): never {
+export function reportAndThrow(error: unknown): never {
   reportError(error);
   throw error;
 }
