@@ -31,3 +31,24 @@ export async function updateJob(
     return reportAndThrow(new Error('Invalid job response'));
   return parsedJob.data;
 }
+
+export async function markJobNoResponse(jobId: string | number): Promise<Job> {
+  return updateJob(String(jobId), {
+    outcome: 'no_response',
+    outcome_at: new Date().toISOString(),
+  });
+}
+
+export async function markJobRejected(jobId: string | number): Promise<Job> {
+  return updateJob(String(jobId), {
+    outcome: 'rejected',
+    outcome_at: new Date().toISOString(),
+  });
+}
+
+export async function reopenJob(jobId: string | number): Promise<Job> {
+  return updateJob(String(jobId), {
+    outcome: 'pending',
+    outcome_at: null,
+  });
+}

@@ -1,7 +1,12 @@
 import { jobsKeys } from '@/entities/jobs/model/jobs.keys';
 import { UpdateJobInput } from '@/entities/jobs/model/jobs.schema';
 import { useQueryClient, useMutation } from '@tanstack/react-query';
-import { updateJob } from './update-job.api';
+import {
+  markJobNoResponse,
+  markJobRejected,
+  reopenJob,
+  updateJob,
+} from './update-job.api';
 import { useRouter } from '@tanstack/react-router';
 
 export function useUpdateJob() {
@@ -20,4 +25,36 @@ export function useUpdateJob() {
       await router.invalidate();
     },
   });
+}
+
+function useOutcomeMutation(
+  mutationFn: (jobId: string | number) => Promise<unknown>,
+) {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  return useMutation({
+    mutationFn,
+    onSuccess: async (job) => {
+      const updatedJob = job as { id: number };
+      queryClient.setQueryData(jobsKeys.detail(String(updatedJob.id)), job);
+      await queryClient.invalidateQueries({
+        queryKey: jobsKeys.all,
+        refetchType: 'active',
+      });
+      await router.invalidate();
+    },
+  });
+}
+
+export function useMarkJobNoResponse() {
+  return useOutcomeMutation(markJobNoResponse);
+}
+
+export function useMarkJobRejected() {
+  return useOutcomeMutation(markJobRejected);
+}
+
+export function useReopenJob() {
+  return useOutcomeMutation(reopenJob);
 }

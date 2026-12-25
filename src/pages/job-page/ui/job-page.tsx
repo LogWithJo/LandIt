@@ -7,6 +7,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { ApplyButton } from '@/shared/ui/apply-button';
 import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
+import { AppliedJobActions } from '@/features/update-job/ui/applied-job-actions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { jobQueryOptions } from '@/entities/jobs/api/jobs.queries';
@@ -24,6 +25,10 @@ function JobPage() {
     }).format(new Date(date));
   const source = new URL(job.url).hostname.replace(/^www\./, '');
   const isSaved = job.stage === 'saved';
+  const isApplied =
+    job.stage === 'applied' &&
+    job.outcome !== 'no_response' &&
+    job.outcome !== 'rejected';
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
@@ -57,6 +62,8 @@ function JobPage() {
             {isSaved && (
               <ApplyButton jobId={job.id} jobUrl={job.url} size="lg" />
             )}
+
+            {isApplied && <AppliedJobActions jobId={job.id} />}
 
             <Button
               nativeButton={false}

@@ -12,10 +12,12 @@ import { useQuery } from '@tanstack/react-query';
 import { jobsQueryOptions } from '@/entities/jobs/api/jobs.queries';
 
 export function JobsPagination() {
-  const { stage, offset, limit } = useSearch({
+  const { stage, view, offset, limit } = useSearch({
     from: '/_authenticated/_app/jobs/',
   });
-  const { data: jobs } = useQuery(jobsQueryOptions({ stage, offset, limit }));
+  const { data: jobs } = useQuery(
+    jobsQueryOptions({ stage, view, offset, limit }),
+  );
   const navigate = useNavigate({ from: '/jobs/' });
   const count = jobs?.count ?? 0;
   const currentPage = Math.floor(offset / limit) + 1;

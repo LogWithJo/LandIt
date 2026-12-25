@@ -18,10 +18,89 @@ import {
 } from '@/shared/ui/tooltip';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
+import { Loader2 } from 'lucide-react';
 import { ApplyButton } from '@/shared/ui/apply-button';
 import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
 import NoJobs from './no-jobs';
 import { jobsQueryOptions } from '@/entities/jobs/api/jobs.queries';
+import {
+  useMarkJobNoResponse,
+  useMarkJobRejected,
+  useReopenJob,
+} from '@/features/update-job/api/update-job.query';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/shared/ui/dialog';
+import { useState } from 'react';
+
+function AppliedJobActions({ jobId }: { jobId: number }) {
+  const noResponse = useMarkJobNoResponse();
+  const rejected = useMarkJobRejected();
+  const [action, setAction] = useState<'no_response' | 'rejected' | null>(null);
+  const mutation = action === 'no_response' ? noResponse : rejected;
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <div className="flex flex-wrap justify-center gap-2">
+        {/* Log interview is temporarily disabled until its detail flow is implemented. */}
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setAction('no_response')}
+        >
+          {t('jobs.table.noResponse')}
+        </Button>
+        <Button
+          size="sm"
+          variant="destructive"
+          onClick={() => setAction('rejected')}
+        >
+          {t('jobs.table.rejected')}
+        </Button>
+      </div>
+      <Dialog
+        open={action !== null}
+        onOpenChange={(open) => !open && setAction(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('jobs.table.confirmOutcome')}</DialogTitle>
+            <DialogDescription>
+              {t('jobs.table.confirmOutcomeDescription')}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setAction(null)}
+              disabled={mutation?.isPending}
+            >
+              {t('jobs.table.cancel')}
+            </Button>
+            <Button
+              variant={action === 'rejected' ? 'destructive' : 'default'}
+              disabled={mutation?.isPending}
+              onClick={() =>
+                mutation?.mutate(jobId, { onSuccess: () => setAction(null) })
+              }
+            >
+              {mutation?.isPending && (
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
+              )}
+              {t('jobs.table.confirm')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
 
 function Table() {
   const search = useSearch({ from: '/_authenticated/_app/jobs/' });
@@ -31,6 +110,8 @@ function Table() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const isSavedTab = stage === 'saved';
+  const isAppliedTab = stage === 'applied';
+  const isClosedTab = search.view === 'closed';
 
   const formatDate = (date: string) =>
     new Intl.DateTimeFormat(i18n.language, {
@@ -58,14 +139,24 @@ function Table() {
                 {t('jobs.table.applyType')}
               </TableHead>
               <TableHead className="w-[15%] text-center">
-                {t('jobs.table.savedAt')}
+                {t(isClosedTab ? 'jobs.table.outcomeAt' : 'jobs.table.savedAt')}
               </TableHead>
               <TableHead className="w-[10%] pe-6 text-center">
                 {t('jobs.table.link')}
               </TableHead>
-              {isSavedTab && (
+              {isSavedTab && !isClosedTab && (
                 <TableHead className="w-[10%] pe-6 text-center">
                   {t('jobs.table.apply')}
+                </TableHead>
+              )}
+              {isAppliedTab && (
+                <TableHead className="w-[25%] text-center">
+                  {t('jobs.table.actions')}
+                </TableHead>
+              )}
+              {isClosedTab && (
+                <TableHead className="w-[20%] text-center">
+                  {t('jobs.table.actions')}
                 </TableHead>
               )}
               {isSavedTab && (
@@ -135,7 +226,11 @@ function Table() {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-center text-muted-foreground">
-                  {formatDate(job.saved_at)}
+                  {formatDate(
+                    isClosedTab
+                      ? (job.outcome_at ?? job.saved_at)
+                      : job.saved_at,
+                  )}
                 </TableCell>
                 <TableCell className="pe-6 text-center">
                   <Button
@@ -151,9 +246,22 @@ function Table() {
                     <ExternalLink />
                   </Button>
                 </TableCell>
-                {isSavedTab && (
+                {isSavedTab && !isClosedTab && (
                   <TableCell className="pe-6 text-center">
                     <ApplyButton jobId={job.id} jobUrl={job.url} size="sm" />
+                  </TableCell>
+                )}
+                {isAppliedTab && (
+                  <TableCell onClick={(event) => event.stopPropagation()}>
+                    <AppliedJobActions jobId={job.id} />
+                  </TableCell>
+                )}
+                {isClosedTab && (
+                  <TableCell
+                    onClick={(event) => event.stopPropagation()}
+                    className="text-center"
+                  >
+                    <ClosedJobActions jobId={job.id} />
                   </TableCell>
                 )}
                 {isSavedTab && (
@@ -167,6 +275,48 @@ function Table() {
         </ShadcnTable>
       </div>
     </TooltipProvider>
+  );
+}
+
+function ClosedJobActions({ jobId }: { jobId: number }) {
+  const reopen = useReopenJob();
+  const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+        {t('jobs.table.reopen')}
+      </Button>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t('jobs.table.reopenConfirm')}</DialogTitle>
+          <DialogDescription>
+            {t('jobs.table.reopenConfirmDescription')}
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button
+            variant="outline"
+            onClick={() => setOpen(false)}
+            disabled={reopen.isPending}
+          >
+            {t('jobs.table.cancel')}
+          </Button>
+          <Button
+            disabled={reopen.isPending}
+            onClick={() =>
+              reopen.mutate(jobId, { onSuccess: () => setOpen(false) })
+            }
+          >
+            {reopen.isPending && (
+              <Loader2 className="me-2 h-4 w-4 animate-spin" />
+            )}
+            {t('jobs.table.reopen')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 

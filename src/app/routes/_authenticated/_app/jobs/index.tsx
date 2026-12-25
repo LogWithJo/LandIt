@@ -5,7 +5,7 @@ import {
   jobsQueryOptions,
 } from '@/entities/jobs/api/jobs.queries';
 import {
-  type JobFilterCount,
+  type JobFilterCountsResult,
   jobsSearchSchema,
   type GetJobsResult,
   defaultJobsSearch,
@@ -16,6 +16,7 @@ export const Route = createFileRoute('/_authenticated/_app/jobs/')({
   validateSearch: jobsSearchSchema,
   loaderDeps: ({ search }) => ({
     stage: search.stage ?? 'saved',
+    view: search.view,
     offset: search.offset,
     limit: search.limit,
   }),
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/_authenticated/_app/jobs/')({
   loader: async ({
     context,
     deps,
-  }): Promise<GetJobsResult & { filterCounts: JobFilterCount[] }> => {
+  }): Promise<GetJobsResult & { filterCounts: JobFilterCountsResult }> => {
     try {
       const [jobs, filterCounts] = await Promise.all([
         context.queryClient.fetchQuery(jobsQueryOptions(deps)),

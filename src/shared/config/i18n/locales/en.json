@@ -106,14 +106,27 @@
       "link": "Link",
       "apply": "Apply",
       "delete": "Delete saved job",
-      "openLink": "Open link"
+      "openLink": "Open link",
+      "logInterview": "Log interview",
+      "noResponse": "No response",
+      "rejected": "Rejected",
+      "actions": "Actions",
+      "confirmOutcome": "Update job outcome?",
+      "confirmOutcomeDescription": "This will update the outcome for this job.",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "outcomeAt": "Closed At",
+      "reopen": "Reopen",
+      "reopenConfirm": "Reopen this job?",
+      "reopenConfirmDescription": "This will set the job outcome back to pending."
     },
     "applyTypes": { "easy_apply": "Easy Apply", "external": "External" },
     "stages": {
       "saved": "Saved",
       "applied": "Applied",
       "interview": "Interview",
-      "offer": "Offer"
+      "offer": "Offer",
+      "closed": "Closed"
     },
     "outcomes": {
       "pending": "Pending",

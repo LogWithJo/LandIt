@@ -20,6 +20,9 @@ export const jobSchema = z.object({
   apply_type: applyTypeSchema,
   stage: stageSchema,
   saved_at: z.string(),
+  interview_at: z.string().nullable(),
+  interview_logged_at: z.string().nullable(),
+  outcome_at: z.string().nullable(),
   outcome: outcomeSchema,
 });
 
@@ -41,6 +44,7 @@ export const updateJobSchema = createJobSchema.partial();
 
 export const jobsSearchSchema = z.object({
   stage: stageSchema.default('saved'),
+  view: z.enum(['closed']).optional(),
   offset: z.coerce.number().int().min(0).default(0),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
@@ -66,3 +70,7 @@ export type UpdateJobInput = z.infer<typeof updateJobSchema>;
 export type GetJobsParams = z.infer<typeof jobsSearchSchema>;
 export type GetJobsResult = z.infer<typeof jobsResponseSchema>;
 export type JobFilterCount = { stage: Stage; count: number };
+export type JobFilterCountsResult = {
+  stages: JobFilterCount[];
+  closed: number;
+};

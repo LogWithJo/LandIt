@@ -2,7 +2,7 @@ import { supabase } from '@/shared/api/supabase';
 import {
   GetJobsParams,
   GetJobsResult,
-  JobFilterCount,
+  JobFilterCountsResult,
   type Job,
   jobSchema,
   stageSchema,
@@ -17,6 +17,7 @@ export function reportAndThrow(error: unknown): never {
 
 export async function getJobs({
   stage,
+  view,
   offset = 0,
   limit = 10,
 }: GetJobsParams): Promise<GetJobsResult> {
@@ -26,10 +27,17 @@ export async function getJobs({
 
   const from = Math.max(0, offset);
   const to = from + Math.max(1, limit) - 1;
-  const { data, count, error } = await supabase
-    .from('jobs')
-    .select('*', { count: 'exact' })
-    .eq('stage', stage)
+  let query = supabase.from('jobs').select('*', { count: 'exact' });
+
+  if (view === 'closed') {
+    query = query.in('outcome', ['no_response', 'rejected']);
+  } else {
+    query = query
+      .eq('stage', stage)
+      .not('outcome', 'in', '(no_response,rejected)');
+  }
+
+  const { data, count, error } = await query
     .order('saved_at', { ascending: false })
     .range(from, to);
 
@@ -77,7 +85,7 @@ export async function getJob(jobId: string): Promise<Job> {
   return parsedJob.data;
 }
 
-export async function getJobFilterCounts(): Promise<JobFilterCount[]> {
+export async function getJobFilterCounts(): Promise<JobFilterCountsResult> {
   if (!supabase) {
     return reportAndThrow(new Error('Supabase is not configured'));
   }
@@ -94,8 +102,17 @@ export async function getJobFilterCounts(): Promise<JobFilterCount[]> {
     return reportAndThrow(new Error('Invalid jobs response'));
   }
 
-  return stageSchema.options.map((stage) => ({
-    stage,
-    count: parsedJobs.data.filter((job) => job.stage === stage).length,
-  }));
+  const openJobs = parsedJobs.data.filter(
+    (job) => job.outcome !== 'no_response' && job.outcome !== 'rejected',
+  );
+
+  return {
+    stages: stageSchema.options.map((stage) => ({
+      stage,
+      count: openJobs.filter((job) => job.stage === stage).length,
+    })),
+    closed: parsedJobs.data.filter(
+      (job) => job.outcome === 'no_response' || job.outcome === 'rejected',
+    ).length,
+  };
 }

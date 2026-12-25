@@ -14,6 +14,9 @@ export type Database = {
           apply_type: 'easy_apply' | 'external';
           stage: 'saved' | 'applied' | 'interview' | 'offer';
           saved_at: string;
+          interview_at: string | null;
+          interview_logged_at: string | null;
+          outcome_at: string | null;
           outcome:
             'pending' | 'rejected' | 'no_response' | 'accepted' | 'declined';
         };
@@ -27,6 +30,9 @@ export type Database = {
           apply_type: 'easy_apply' | 'external';
           stage?: 'saved' | 'applied' | 'interview' | 'offer';
           saved_at?: string;
+          interview_at?: string | null;
+          interview_logged_at?: string | null;
+          outcome_at?: string | null;
           outcome?:
             'pending' | 'rejected' | 'no_response' | 'accepted' | 'declined';
         };

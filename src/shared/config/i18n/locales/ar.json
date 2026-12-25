@@ -107,14 +107,27 @@
       "link": "الرابط",
       "apply": "تقديم",
       "delete": "حذف الوظيفة المحفوظة",
-      "openLink": "فتح الرابط"
+      "openLink": "فتح الرابط",
+      "logInterview": "تسجيل مقابلة",
+      "noResponse": "لا يوجد رد",
+      "rejected": "مرفوض",
+      "actions": "الإجراءات",
+      "confirmOutcome": "تحديث نتيجة الوظيفة؟",
+      "confirmOutcomeDescription": "سيتم تحديث نتيجة هذه الوظيفة.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد",
+      "outcomeAt": "تاريخ الإغلاق",
+      "reopen": "إعادة فتح",
+      "reopenConfirm": "إعادة فتح هذه الوظيفة؟",
+      "reopenConfirmDescription": "سيتم تغيير نتيجة الوظيفة إلى قيد الانتظار."
     },
     "applyTypes": { "easy_apply": "تقديم سريع", "external": "خارجي" },
     "stages": {
       "saved": "محفوظة",
       "applied": "تم التقديم",
       "interview": "مقابلة",
-      "offer": "عرض"
+      "offer": "عرض",
+      "closed": "مغلقة"
     },
     "outcomes": {
       "pending": "قيد الانتظار",

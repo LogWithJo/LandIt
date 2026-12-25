@@ -5,11 +5,13 @@ import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { cn } from '@/shared/lib/utils';
 import { jobFilterCountsQueryOptions } from '@/entities/jobs/api/jobs.queries';
+import { useTranslation } from 'react-i18next';
 
 function Filters() {
-  const { stage } = useSearch({ from: '/_authenticated/_app/jobs/' });
-  const activeFilter: Filter = stage ?? 'all';
-  const { data: filterCounts = [] } = useQuery(jobFilterCountsQueryOptions());
+  const { stage, view } = useSearch({ from: '/_authenticated/_app/jobs/' });
+  const activeFilter: Filter = view === 'closed' ? 'closed' : stage;
+  const { t } = useTranslation();
+  const { data: filterCounts } = useQuery(jobFilterCountsQueryOptions());
 
   return (
     <div
@@ -20,9 +22,11 @@ function Filters() {
       {jobFilters.map((filter) => {
         const isActive = activeFilter === filter.value;
         const count =
-          filterCounts.find(
-            ({ stage: filterStage }) => filterStage === filter.value,
-          )?.count ?? 0;
+          filter.value === 'closed'
+            ? (filterCounts?.closed ?? 0)
+            : ((filterCounts?.stages ?? []).find(
+                ({ stage: filterStage }) => filterStage === filter.value,
+              )?.count ?? 0);
 
         return (
           <Button
@@ -35,7 +39,8 @@ function Filters() {
                 to="."
                 search={(current) => ({
                   ...current,
-                  stage: filter.value,
+                  stage: filter.value === 'closed' ? undefined : filter.value,
+                  view: filter.value === 'closed' ? 'closed' : undefined,
                   offset: 0,
                 })}
                 replace
@@ -51,7 +56,9 @@ function Filters() {
             )}
           >
             <filter.icon data-icon="inline-start" aria-hidden="true" />
-            {filter.label}
+            {filter.value === 'closed'
+              ? t('jobs.stages.closed')
+              : t(`jobs.stages.${filter.value}`)}
             <Badge
               variant="secondary"
               className="rounded-full bg-muted px-1.5 py-0.5 text-[11px] tabular-nums"
