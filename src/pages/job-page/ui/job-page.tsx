@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
+import { ApplyButton } from '@/shared/ui/apply-button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 
@@ -49,18 +50,7 @@ function JobPage() {
           </div>
           <div className="flex flex-wrap gap-3 lg:shrink-0">
             {isSaved && (
-              <Button
-                nativeButton={false}
-                size="lg"
-                render={
-                  <Link
-                    to="/jobs/$jobId/apply"
-                    params={{ jobId: String(job.id) }}
-                  />
-                }
-              >
-                {t('jobs.detail.applyNow')}
-              </Button>
+              <ApplyButton jobId={job.id} jobUrl={job.url} size="lg" />
             )}
             <Button
               nativeButton={false}

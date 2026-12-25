@@ -1,9 +1,4 @@
-import {
-  Link,
-  useLoaderData,
-  useNavigate,
-  useSearch,
-} from '@tanstack/react-router';
+import { useLoaderData, useNavigate, useSearch } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
 import {
@@ -22,6 +17,7 @@ import {
 } from '@/shared/ui/tooltip';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
+import { ApplyButton } from '@/shared/ui/apply-button';
 import NoJobs from './no-jobs';
 
 function Table() {
@@ -147,18 +143,7 @@ function Table() {
                 </TableCell>
                 {isSavedTab && (
                   <TableCell className="pe-6 text-center">
-                    <Button
-                      nativeButton={false}
-                      size="sm"
-                      render={
-                        <Link
-                          to="/jobs/$jobId/apply"
-                          params={{ jobId: String(job.id) }}
-                        />
-                      }
-                    >
-                      {t('jobs.table.apply')}
-                    </Button>
+                    <ApplyButton jobId={job.id} jobUrl={job.url} size="sm" />
                   </TableCell>
                 )}
               </TableRow>

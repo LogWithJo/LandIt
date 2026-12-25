@@ -133,6 +133,16 @@
       "addJob": "Add job"
     }
   },
+  "apply": {
+    "back": "Back to Jobs",
+    "pendingConfirm": "Pending confirmation",
+    "confirm": "Mark as Applied",
+    "openAgain": "Open Job post",
+    "notYet": "Not yet",
+    "notYetRemind": "Remind later",
+    "success": "Application saved",
+    "done": "Done"
+  },
   "errors": {
     "permission": "You don't have permission to do that.",
     "authentication": "Your session has expired. Please sign in again.",

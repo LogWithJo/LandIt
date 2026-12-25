@@ -12,5 +12,7 @@ export const Route = createFileRoute('/_authenticated/jobs/$jobId/apply')({
       throw redirect({ href: '/jobs' });
     }
   },
+  loader: ({ context, params }) =>
+    context.queryClient.ensureQueryData(jobQueryOptions(params.jobId)),
   component: ApplyPage,
 });
