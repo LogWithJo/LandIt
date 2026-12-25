@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useLoaderData, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Check, ExternalLink, LoaderCircle } from 'lucide-react';
+import { ExternalLink, LoaderCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { SuccessMsg } from '@/shared/ui/success-msg';
 import { useUpdateJob } from '@/features/update-job/api/update-job.query';
 import { reportError } from '@/shared/lib/errors';
 
@@ -106,33 +107,12 @@ function ApplyPage() {
           </CardContent>
         </Card>
 
-        {isSuccess && (
-          <div className="fixed inset-0 z-50 grid place-items-center bg-background/70 p-4 backdrop-blur-sm">
-            <Card
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="application-success-title"
-              className="w-full max-w-sm animate-[apply-modal-in_350ms_cubic-bezier(0.34,1.56,0.64,1)] text-center"
-            >
-              <CardContent className="flex flex-col items-center gap-4 p-8">
-                <div className="grid size-16 place-items-center rounded-full border-2 border-emerald-400 text-emerald-400">
-                  <Check className="size-8 animate-[apply-check_250ms_ease-out_450ms_both]" />
-                </div>
-                <div className="flex flex-col gap-1">
-                  <h2
-                    id="application-success-title"
-                    className="text-lg font-semibold"
-                  >
-                    {t('apply.success')}
-                  </h2>
-                  <p className="text-sm text-muted-foreground">
-                    {job.title} · {job.company}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+        {isSuccess ? (
+          <SuccessMsg
+            title={t('apply.success')}
+            description={`${job.title} · ${job.company}`}
+          />
+        ) : null}
       </div>
     </main>
   );

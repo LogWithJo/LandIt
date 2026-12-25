@@ -4,7 +4,7 @@ import ApplyPage from '@/pages/apply/ui/apply-page';
 
 export const Route = createFileRoute('/_authenticated/jobs/$jobId/apply')({
   beforeLoad: async ({ context, params }) => {
-    const job = await context.queryClient.ensureQueryData(
+    const job = await context.queryClient.fetchQuery(
       jobQueryOptions(params.jobId),
     );
 
@@ -13,6 +13,6 @@ export const Route = createFileRoute('/_authenticated/jobs/$jobId/apply')({
     }
   },
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(jobQueryOptions(params.jobId)),
+    context.queryClient.fetchQuery(jobQueryOptions(params.jobId)),
   component: ApplyPage,
 });

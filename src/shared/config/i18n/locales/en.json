@@ -87,9 +87,17 @@
     "edit": "Edit",
     "editJson": "Edit JSON",
     "saveDefaults": "Will be saved with Stage: Saved · Outcome: Pending",
-    "saveToJobs": "Save to Jobs"
+    "saveToJobs": "Save to Jobs",
+    "saveSuccess": "Job saved successfully"
   },
   "jobs": {
+    "deleteSuccess": "Job removed from saved jobs.",
+    "deleteConfirm": {
+      "title": "Delete saved job?",
+      "description": "This job will be removed from your saved jobs.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
     "table": {
       "title": "Title",
       "company": "Company",
@@ -97,6 +105,7 @@
       "savedAt": "Saved At",
       "link": "Link",
       "apply": "Apply",
+      "delete": "Delete saved job",
       "openLink": "Open link"
     },
     "applyTypes": { "easy_apply": "Easy Apply", "external": "External" },

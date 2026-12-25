@@ -18,6 +18,7 @@ import {
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { ApplyButton } from '@/shared/ui/apply-button';
+import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
 import NoJobs from './no-jobs';
 
 function Table() {
@@ -61,6 +62,11 @@ function Table() {
               {isSavedTab && (
                 <TableHead className="w-[10%] pe-6 text-center">
                   {t('jobs.table.apply')}
+                </TableHead>
+              )}
+              {isSavedTab && (
+                <TableHead className="w-[10%] pe-6 text-center">
+                  {t('jobs.table.delete')}
                 </TableHead>
               )}
             </TableRow>
@@ -144,6 +150,11 @@ function Table() {
                 {isSavedTab && (
                   <TableCell className="pe-6 text-center">
                     <ApplyButton jobId={job.id} jobUrl={job.url} size="sm" />
+                  </TableCell>
+                )}
+                {isSavedTab && (
+                  <TableCell className="pe-6 text-center">
+                    <DeleteSavedJobButton jobId={job.id} />
                   </TableCell>
                 )}
               </TableRow>

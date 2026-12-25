@@ -4,6 +4,6 @@ import { Outlet } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_authenticated/jobs/$jobId')({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(jobQueryOptions(params.jobId)),
+    context.queryClient.fetchQuery(jobQueryOptions(params.jobId)),
   component: () => <Outlet />,
 });

@@ -28,8 +28,8 @@ export const Route = createFileRoute('/_authenticated/_app/jobs/')({
   }): Promise<GetJobsResult & { filterCounts: JobFilterCount[] }> => {
     try {
       const [jobs, filterCounts] = await Promise.all([
-        context.queryClient.ensureQueryData(jobsQueryOptions(deps)),
-        context.queryClient.ensureQueryData(jobFilterCountsQueryOptions()),
+        context.queryClient.fetchQuery(jobsQueryOptions(deps)),
+        context.queryClient.fetchQuery(jobFilterCountsQueryOptions()),
       ]);
 
       return { ...jobs, filterCounts };

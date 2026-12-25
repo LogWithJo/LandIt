@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { ApplyButton } from '@/shared/ui/apply-button';
+import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 
@@ -52,6 +53,7 @@ function JobPage() {
             {isSaved && (
               <ApplyButton jobId={job.id} jobUrl={job.url} size="lg" />
             )}
+
             <Button
               nativeButton={false}
               variant="outline"
@@ -65,6 +67,7 @@ function JobPage() {
                 className="h-3.5 w-3.5"
               />
             </Button>
+            {isSaved && <DeleteSavedJobButton jobId={job.id} />}
           </div>
         </CardHeader>
       </Card>

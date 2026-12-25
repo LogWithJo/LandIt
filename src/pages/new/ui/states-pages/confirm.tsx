@@ -6,8 +6,10 @@ import type { AiParsedJob } from '@/entities/jobs/model/jobs.schema';
 import { useAddJob } from '@/features/add-job/api/add-job.queries';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
+import { useEffect } from 'react';
 import { Alert, AlertDescription } from '@/shared/ui/alert';
 import { normalizeError, type ErrorMessageKey } from '@/shared/lib/errors';
+import { SuccessMsg } from '@/shared/ui/success-msg';
 
 function Confirm({
   aiOutput: job,
@@ -22,6 +24,15 @@ function Confirm({
   const newJob = useAddJob();
   const navigate = useNavigate();
   const [errorKey, setErrorKey] = useState<ErrorMessageKey | null>(null);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!isSuccess) return;
+    const timer = window.setTimeout(() => {
+      void navigate({ to: '/jobs' });
+    }, 1600);
+    return () => window.clearTimeout(timer);
+  }, [isSuccess, navigate]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -98,7 +109,7 @@ function Confirm({
                 },
                 {
                   onSuccess: () => {
-                    navigate({ to: '/jobs' });
+                    setIsSuccess(true);
                   },
                   onError: (error) => {
                     setErrorKey(normalizeError(error).messageKey);
@@ -113,6 +124,12 @@ function Confirm({
           {t('newJob.saveToJobs')}
         </Button>
       </div>
+      {isSuccess ? (
+        <SuccessMsg
+          title={t('newJob.saveSuccess')}
+          description={job ? `${job.title} · ${job.company}` : undefined}
+        />
+      ) : null}
     </div>
   );
 }
