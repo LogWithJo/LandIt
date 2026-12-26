@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_app'
+import { Route as AuthenticatedEditCvRouteImport } from './routes/_authenticated/edit-cv'
 import { Route as AuthenticatedLogCvRouteImport } from './routes/_authenticated/log-cv'
+import { Route as AuthenticatedAppCvRouteImport } from './routes/_authenticated/_app/cv'
 import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authenticated/_app/dashboard'
 import { Route as AuthenticatedAppInterviewsRouteImport } from './routes/_authenticated/_app/interviews'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
@@ -43,10 +45,20 @@ const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
   id: '/_app',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedEditCvRoute = AuthenticatedEditCvRouteImport.update({
+  id: '/edit-cv',
+  path: '/edit-cv',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedLogCvRoute = AuthenticatedLogCvRouteImport.update({
   id: '/log-cv',
   path: '/log-cv',
   getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAppCvRoute = AuthenticatedAppCvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
+  getParentRoute: () => AuthenticatedAppRoute,
 } as any)
 const AuthenticatedAppDashboardRoute =
   AuthenticatedAppDashboardRouteImport.update({
@@ -110,7 +122,9 @@ const AuthenticatedJobsJobIdLogOfferRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/edit-cv': typeof AuthenticatedEditCvRoute
   '/log-cv': typeof AuthenticatedLogCvRoute
+  '/cv': typeof AuthenticatedAppCvRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/interviews': typeof AuthenticatedAppInterviewsRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
@@ -125,7 +139,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/edit-cv': typeof AuthenticatedEditCvRoute
   '/log-cv': typeof AuthenticatedLogCvRoute
+  '/cv': typeof AuthenticatedAppCvRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/interviews': typeof AuthenticatedAppInterviewsRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
@@ -142,7 +158,9 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/login': typeof LoginRoute
   '/_authenticated/_app': typeof AuthenticatedAppRouteWithChildren
+  '/_authenticated/edit-cv': typeof AuthenticatedEditCvRoute
   '/_authenticated/log-cv': typeof AuthenticatedLogCvRoute
+  '/_authenticated/_app/cv': typeof AuthenticatedAppCvRoute
   '/_authenticated/_app/dashboard': typeof AuthenticatedAppDashboardRoute
   '/_authenticated/_app/interviews': typeof AuthenticatedAppInterviewsRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
@@ -159,7 +177,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
+    | '/edit-cv'
     | '/log-cv'
+    | '/cv'
     | '/dashboard'
     | '/interviews'
     | '/settings'
@@ -174,7 +194,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
+    | '/edit-cv'
     | '/log-cv'
+    | '/cv'
     | '/dashboard'
     | '/interviews'
     | '/settings'
@@ -190,7 +212,9 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/login'
     | '/_authenticated/_app'
+    | '/_authenticated/edit-cv'
     | '/_authenticated/log-cv'
+    | '/_authenticated/_app/cv'
     | '/_authenticated/_app/dashboard'
     | '/_authenticated/_app/interviews'
     | '/_authenticated/_app/settings'
@@ -239,12 +263,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/edit-cv': {
+      id: '/_authenticated/edit-cv'
+      path: '/edit-cv'
+      fullPath: '/edit-cv'
+      preLoaderRoute: typeof AuthenticatedEditCvRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/log-cv': {
       id: '/_authenticated/log-cv'
       path: '/log-cv'
       fullPath: '/log-cv'
       preLoaderRoute: typeof AuthenticatedLogCvRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/_app/cv': {
+      id: '/_authenticated/_app/cv'
+      path: '/cv'
+      fullPath: '/cv'
+      preLoaderRoute: typeof AuthenticatedAppCvRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/_app/dashboard': {
       id: '/_authenticated/_app/dashboard'
@@ -320,6 +358,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppCvRoute: typeof AuthenticatedAppCvRoute
   AuthenticatedAppDashboardRoute: typeof AuthenticatedAppDashboardRoute
   AuthenticatedAppInterviewsRoute: typeof AuthenticatedAppInterviewsRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
@@ -327,6 +366,7 @@ interface AuthenticatedAppRouteChildren {
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppCvRoute: AuthenticatedAppCvRoute,
   AuthenticatedAppDashboardRoute: AuthenticatedAppDashboardRoute,
   AuthenticatedAppInterviewsRoute: AuthenticatedAppInterviewsRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
@@ -359,6 +399,7 @@ const AuthenticatedJobsJobIdRouteWithChildren =
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
+  AuthenticatedEditCvRoute: typeof AuthenticatedEditCvRoute
   AuthenticatedLogCvRoute: typeof AuthenticatedLogCvRoute
   AuthenticatedJobsJobIdRoute: typeof AuthenticatedJobsJobIdRouteWithChildren
   AuthenticatedJobsNewRoute: typeof AuthenticatedJobsNewRoute
@@ -366,6 +407,7 @@ interface AuthenticatedRouteChildren {
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
+  AuthenticatedEditCvRoute: AuthenticatedEditCvRoute,
   AuthenticatedLogCvRoute: AuthenticatedLogCvRoute,
   AuthenticatedJobsJobIdRoute: AuthenticatedJobsJobIdRouteWithChildren,
   AuthenticatedJobsNewRoute: AuthenticatedJobsNewRoute,

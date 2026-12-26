@@ -4,6 +4,7 @@ import {
   Briefcase,
   CalendarDays,
   ChevronUp,
+  FileText,
   Home,
   LogOut,
   Plus,
@@ -67,6 +68,7 @@ function AppSidebar() {
     '/settings': Settings,
     '/jobs': Briefcase,
     '/interviews': CalendarDays,
+    '/cv': FileText,
   } as const;
 
   return (
