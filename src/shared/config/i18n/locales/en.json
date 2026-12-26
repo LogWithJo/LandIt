@@ -38,6 +38,27 @@
     }
   },
   "dashboard": { "title": "Dashboard" },
+  "logCv": {
+    "title": "Complete your CV",
+    "description": "Paste your CV, use an AI parser, then save the structured result.",
+    "step": "Step {{current}} of {{total}}",
+    "rawStep": "Paste CV text",
+    "aiStep": "Open AI parser",
+    "confirmStep": "Save JSON",
+    "rawLabel": "CV text",
+    "rawPlaceholder": "Copy and paste your full CV text here.",
+    "promptLabel": "AI parser prompt",
+    "jsonLabel": "CV JSON output",
+    "jsonPlaceholder": "Paste the JSON code block returned by ChatGPT or Claude.",
+    "copyPrompt": "Copy prompt",
+    "copiedPrompt": "Copied",
+    "openChatgpt": "Open ChatGPT",
+    "openClaude": "Open Claude",
+    "continue": "Continue",
+    "back": "Back",
+    "save": "Save CV",
+    "success": "CV saved successfully"
+  },
   "logInterview": {
     "back": "Back to Job Details",
     "title": "Log Interview",

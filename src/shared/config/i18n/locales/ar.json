@@ -38,6 +38,27 @@
     }
   },
   "dashboard": { "title": "لوحة التحكم" },
+  "logCv": {
+    "title": "أكمل سيرتك الذاتية",
+    "description": "الصق سيرتك الذاتية، استخدم محلل الذكاء الاصطناعي، ثم احفظ النتيجة المنظمة.",
+    "step": "الخطوة {{current}} من {{total}}",
+    "rawStep": "لصق نص السيرة",
+    "aiStep": "فتح محلل الذكاء الاصطناعي",
+    "confirmStep": "حفظ JSON",
+    "rawLabel": "نص السيرة الذاتية",
+    "rawPlaceholder": "انسخ والصق نص سيرتك الذاتية كاملًا هنا.",
+    "promptLabel": "طلب محلل الذكاء الاصطناعي",
+    "jsonLabel": "ناتج JSON للسيرة",
+    "jsonPlaceholder": "الصق كتلة JSON التي أعادها ChatGPT أو Claude.",
+    "copyPrompt": "نسخ الطلب",
+    "copiedPrompt": "تم النسخ",
+    "openChatgpt": "فتح ChatGPT",
+    "openClaude": "فتح Claude",
+    "continue": "متابعة",
+    "back": "رجوع",
+    "save": "حفظ السيرة",
+    "success": "تم حفظ السيرة الذاتية بنجاح"
+  },
   "logInterview": {
     "back": "العودة إلى تفاصيل الوظيفة",
     "title": "تسجيل مقابلة",

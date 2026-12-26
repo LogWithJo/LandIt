@@ -7,6 +7,17 @@ export async function getSession() {
   return data.session;
 }
 
+export async function getProfile(userId: string) {
+  if (!supabase) return null;
+  const result = await supabase
+    .from('profiles')
+    .select('id, cv_content, updated_at')
+    .eq('id', userId)
+    .maybeSingle();
+  if (result.error) throw result.error;
+  return result.data;
+}
+
 export async function signInWith(
   provider: AuthProvider,
   redirect = '/dashboard',

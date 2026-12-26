@@ -3,6 +3,20 @@ import { env } from '../config/env';
 export type Database = {
   public: {
     Tables: {
+      profiles: {
+        Row: {
+          id: string;
+          cv_content: string | null;
+          updated_at: string | null;
+        };
+        Insert: {
+          id: string;
+          cv_content?: string | null;
+          updated_at?: string | null;
+        };
+        Update: Partial<Database['public']['Tables']['profiles']['Insert']>;
+        Relationships: [];
+      };
       jobs: {
         Row: {
           id: number;
