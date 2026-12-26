@@ -38,6 +38,19 @@
     }
   },
   "dashboard": { "title": "Dashboard" },
+  "logInterview": {
+    "back": "Back to Job Details",
+    "title": "Log Interview",
+    "subtitle": "Select the scheduled date and time for this interview.",
+    "cardTitle": "Interview Date & Time",
+    "label": "Interview Date & Time *",
+    "helper": "This will move the job stage to \"interview\" and set the outcome to \"pending\".",
+    "confirm": "Confirm Interview",
+    "cancel": "Cancel",
+    "success": "Interview logged successfully",
+    "redirecting": "Redirecting to interviews",
+    "error": "Unable to log the interview. Please try again."
+  },
   "interviews": {
     "title": "Interviews",
     "filters": {

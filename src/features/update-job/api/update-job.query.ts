@@ -6,6 +6,7 @@ import {
   markJobRejected,
   reopenJob,
   updateJob,
+  logInterview,
 } from './update-job.api';
 import { useRouter } from '@tanstack/react-router';
 
@@ -61,4 +62,27 @@ export function useReopenJob() {
 
 export function useInterviewUpdate() {
   return useUpdateJob();
+}
+
+export function useLogInterview() {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  return useMutation({
+    mutationFn: ({
+      jobId,
+      interviewAt,
+    }: {
+      jobId: string;
+      interviewAt: string;
+    }) => logInterview(jobId, interviewAt),
+    onSuccess: async (job) => {
+      queryClient.setQueryData(jobsKeys.detail(String(job.id)), job);
+      await queryClient.invalidateQueries({
+        queryKey: jobsKeys.all,
+        refetchType: 'active',
+      });
+      await router.invalidate();
+    },
+  });
 }

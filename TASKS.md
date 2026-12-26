@@ -1,5 +1,5 @@
 - [x] Iterview Page
-- [ ] Log Interview
+- [x] Log Interview
 - [ ] Log Offer
 - [ ] Offer
 - [ ] About me

@@ -52,3 +52,14 @@ export async function reopenJob(jobId: string | number): Promise<Job> {
     outcome_at: null,
   });
 }
+
+export async function logInterview(
+  jobId: string | number,
+  interviewAt: string,
+): Promise<Job> {
+  return updateJob(String(jobId), {
+    stage: 'interview',
+    outcome: 'pending',
+    interview_at: interviewAt,
+  });
+}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -51,6 +51,11 @@ export default function InterviewsPage() {
   const [success, setSuccess] = useState(false);
   const [date, setDate] = useState('');
   const now = Date.now();
+  useEffect(() => {
+    if (!success) return;
+    const timeout = window.setTimeout(() => setSuccess(false), 900);
+    return () => window.clearTimeout(timeout);
+  }, [success]);
   const sections = useMemo(() => {
     const jobs = query.data?.data ?? [];
     return {
