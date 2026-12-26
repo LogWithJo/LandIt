@@ -4,14 +4,16 @@
 - [x] Log Interview
 - [x] Log Offer
 - [x] Offer
-- [ ] offer action buttons
+- [x] offer action buttons
 - [x] detial job page offer
-- [ ] About me Input
-- [ ] About me prompt
-- [ ] CV
+- [x] CV Input
+- [ ] CV page
+- [ ] cv new job prompt
+- [ ] CV content changes for job in prompt
 - [ ] Offer Comparison
 - [ ] Dashboard
 - [ ] Recap Screen
+- [ ] UI
 
 # TESTS
 
