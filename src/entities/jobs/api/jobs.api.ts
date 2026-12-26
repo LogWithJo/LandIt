@@ -116,3 +116,23 @@ export async function getJobFilterCounts(): Promise<JobFilterCountsResult> {
     ).length,
   };
 }
+
+export async function getOfferJobs(): Promise<Job[]> {
+  if (!supabase) {
+    return reportAndThrow(new Error('Supabase is not configured'));
+  }
+
+  const { data, error } = await supabase
+    .from('jobs')
+    .select('*')
+    .not('offer_details', 'is', null)
+    .order('saved_at', { ascending: false });
+
+  if (error) return reportAndThrow(error);
+
+  const parsedJobs = jobSchema.array().safeParse(data ?? []);
+  if (!parsedJobs.success)
+    return reportAndThrow(new Error('Invalid offers response'));
+
+  return parsedJobs.data.filter((job) => job.offer_details !== null);
+}

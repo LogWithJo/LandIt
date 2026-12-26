@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import { getJob, getJobFilterCounts, getJobs } from './jobs.api';
+import { getJob, getJobFilterCounts, getJobs, getOfferJobs } from './jobs.api';
 import type { GetJobsParams } from '../model/jobs.schema';
 import { jobsKeys } from '../model/jobs.keys';
 
@@ -21,5 +21,12 @@ export function jobFilterCountsQueryOptions() {
   return queryOptions({
     queryKey: jobsKeys.filterCounts(),
     queryFn: getJobFilterCounts,
+  });
+}
+
+export function offerJobsQueryOptions() {
+  return queryOptions({
+    queryKey: [...jobsKeys.all, 'offers'] as const,
+    queryFn: getOfferJobs,
   });
 }

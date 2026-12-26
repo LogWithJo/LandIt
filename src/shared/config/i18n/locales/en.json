@@ -7,6 +7,7 @@
     "newJob": "New Job",
     "interviews": "Interviews",
     "cv": "CV",
+    "offerComparison": "Offer comparison",
     "workspace": "Workspace",
     "english": "English"
   },
@@ -39,6 +40,25 @@
     }
   },
   "dashboard": { "title": "Dashboard" },
+  "offerComparison": {
+    "title": "Offer comparison",
+    "currency": "EGP",
+    "description": "Compare your offers and find the highest salary.",
+    "bestTitle": "Best offers",
+    "allTitle": "All offers",
+    "rank": "{{rank}} place",
+    "empty": {
+      "title": "No offers yet",
+      "description": "Add offer details to your jobs to compare them here."
+    },
+    "table": {
+      "offer": "Offer",
+      "provider": "Provider",
+      "salary": "Salary",
+      "workMode": "Work mode",
+      "sortSalary": "Sort by salary"
+    }
+  },
   "logCv": {
     "title": "Complete your CV",
     "description": "Paste your CV, use an AI parser, then save the structured result.",

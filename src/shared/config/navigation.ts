@@ -4,4 +4,5 @@ export const navItems = [
   { to: '/interviews', labelKey: 'nav.interviews' },
   { to: '/settings', labelKey: 'nav.settings' },
   { to: '/cv', labelKey: 'nav.cv' },
+  { to: '/offer-comp', labelKey: 'nav.offerComparison' },
 ] as const;
