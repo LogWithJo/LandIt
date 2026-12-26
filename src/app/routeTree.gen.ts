@@ -22,6 +22,7 @@ import { Route as AuthenticatedAppJobsIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedJobsJobIdIndexRouteImport } from './routes/_authenticated/jobs/$jobId.index'
 import { Route as AuthenticatedJobsJobIdApplyRouteImport } from './routes/_authenticated/jobs/$jobId.apply'
 import { Route as AuthenticatedJobsJobIdLogInterviewRouteImport } from './routes/_authenticated/jobs/$jobId.log-interview'
+import { Route as AuthenticatedJobsJobIdLogOfferRouteImport } from './routes/_authenticated/jobs/$jobId.log-offer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -93,6 +94,12 @@ const AuthenticatedJobsJobIdLogInterviewRoute =
     path: '/log-interview',
     getParentRoute: () => AuthenticatedJobsJobIdRoute,
   } as any)
+const AuthenticatedJobsJobIdLogOfferRoute =
+  AuthenticatedJobsJobIdLogOfferRouteImport.update({
+    id: '/log-offer',
+    path: '/log-offer',
+    getParentRoute: () => AuthenticatedJobsJobIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/jobs/new': typeof AuthenticatedJobsNewRoute
   '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/jobs/$jobId/log-interview': typeof AuthenticatedJobsJobIdLogInterviewRoute
+  '/jobs/$jobId/log-offer': typeof AuthenticatedJobsJobIdLogOfferRoute
   '/jobs/': typeof AuthenticatedAppJobsIndexRoute
   '/jobs/$jobId/': typeof AuthenticatedJobsJobIdIndexRoute
 }
@@ -116,6 +124,7 @@ export interface FileRoutesByTo {
   '/jobs/new': typeof AuthenticatedJobsNewRoute
   '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/jobs/$jobId/log-interview': typeof AuthenticatedJobsJobIdLogInterviewRoute
+  '/jobs/$jobId/log-offer': typeof AuthenticatedJobsJobIdLogOfferRoute
   '/jobs': typeof AuthenticatedAppJobsIndexRoute
   '/jobs/$jobId': typeof AuthenticatedJobsJobIdIndexRoute
 }
@@ -132,6 +141,7 @@ export interface FileRoutesById {
   '/_authenticated/jobs/new': typeof AuthenticatedJobsNewRoute
   '/_authenticated/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/_authenticated/jobs/$jobId/log-interview': typeof AuthenticatedJobsJobIdLogInterviewRoute
+  '/_authenticated/jobs/$jobId/log-offer': typeof AuthenticatedJobsJobIdLogOfferRoute
   '/_authenticated/_app/jobs/': typeof AuthenticatedAppJobsIndexRoute
   '/_authenticated/jobs/$jobId/': typeof AuthenticatedJobsJobIdIndexRoute
 }
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/jobs/new'
     | '/jobs/$jobId/apply'
     | '/jobs/$jobId/log-interview'
+    | '/jobs/$jobId/log-offer'
     | '/jobs/'
     | '/jobs/$jobId/'
   fileRoutesByTo: FileRoutesByTo
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/jobs/new'
     | '/jobs/$jobId/apply'
     | '/jobs/$jobId/log-interview'
+    | '/jobs/$jobId/log-offer'
     | '/jobs'
     | '/jobs/$jobId'
   id:
@@ -174,6 +186,7 @@ export interface FileRouteTypes {
     | '/_authenticated/jobs/new'
     | '/_authenticated/jobs/$jobId/apply'
     | '/_authenticated/jobs/$jobId/log-interview'
+    | '/_authenticated/jobs/$jobId/log-offer'
     | '/_authenticated/_app/jobs/'
     | '/_authenticated/jobs/$jobId/'
   fileRoutesById: FileRoutesById
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedJobsJobIdLogInterviewRouteImport
       parentRoute: typeof AuthenticatedJobsJobIdRoute
     }
+    '/_authenticated/jobs/$jobId/log-offer': {
+      id: '/_authenticated/jobs/$jobId/log-offer'
+      path: '/log-offer'
+      fullPath: '/jobs/$jobId/log-offer'
+      preLoaderRoute: typeof AuthenticatedJobsJobIdLogOfferRouteImport
+      parentRoute: typeof AuthenticatedJobsJobIdRoute
+    }
   }
 }
 
@@ -300,6 +320,7 @@ const AuthenticatedAppRouteWithChildren =
 interface AuthenticatedJobsJobIdRouteChildren {
   AuthenticatedJobsJobIdApplyRoute: typeof AuthenticatedJobsJobIdApplyRoute
   AuthenticatedJobsJobIdLogInterviewRoute: typeof AuthenticatedJobsJobIdLogInterviewRoute
+  AuthenticatedJobsJobIdLogOfferRoute: typeof AuthenticatedJobsJobIdLogOfferRoute
   AuthenticatedJobsJobIdIndexRoute: typeof AuthenticatedJobsJobIdIndexRoute
 }
 
@@ -308,6 +329,7 @@ const AuthenticatedJobsJobIdRouteChildren: AuthenticatedJobsJobIdRouteChildren =
     AuthenticatedJobsJobIdApplyRoute: AuthenticatedJobsJobIdApplyRoute,
     AuthenticatedJobsJobIdLogInterviewRoute:
       AuthenticatedJobsJobIdLogInterviewRoute,
+    AuthenticatedJobsJobIdLogOfferRoute: AuthenticatedJobsJobIdLogOfferRoute,
     AuthenticatedJobsJobIdIndexRoute: AuthenticatedJobsJobIdIndexRoute,
   }
 

@@ -19,6 +19,7 @@ export type Database = {
           outcome_at: string | null;
           outcome:
             'pending' | 'rejected' | 'no_response' | 'accepted' | 'declined';
+          offer_details: Record<string, unknown> | null;
         };
         Insert: {
           id?: number;
@@ -35,6 +36,7 @@ export type Database = {
           outcome_at?: string | null;
           outcome?:
             'pending' | 'rejected' | 'no_response' | 'accepted' | 'declined';
+          offer_details?: Record<string, unknown> | null;
         };
         Update: Partial<Database['public']['Tables']['jobs']['Insert']>;
         Relationships: [];

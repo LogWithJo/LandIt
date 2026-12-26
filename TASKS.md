@@ -1,7 +1,9 @@
 - [x] Iterview Page
 - [x] Log Interview
-- [ ] Log Offer
+- [x] Log Offer
 - [ ] Offer
+- [ ] offer action buttons
+- [ ] detial job page offer
 - [ ] About me
 - [ ] CV
 - [ ] Offer Comparison
