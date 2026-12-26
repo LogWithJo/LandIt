@@ -53,6 +53,20 @@ export async function reopenJob(jobId: string | number): Promise<Job> {
   });
 }
 
+export async function acceptOffer(jobId: string | number): Promise<Job> {
+  return updateJob(String(jobId), {
+    outcome: 'accepted',
+    outcome_at: new Date().toISOString(),
+  });
+}
+
+export async function declineOffer(jobId: string | number): Promise<Job> {
+  return updateJob(String(jobId), {
+    outcome: 'declined',
+    outcome_at: new Date().toISOString(),
+  });
+}
+
 export async function logInterview(
   jobId: string | number,
   interviewAt: string,

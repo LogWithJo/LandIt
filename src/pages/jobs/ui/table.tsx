@@ -40,6 +40,13 @@ import { useState } from 'react';
 import type { Job } from '@/entities/jobs/model/jobs.schema';
 import { useInterviewUpdate } from '@/features/update-job/api/update-job.query';
 import { Input } from '@/shared/ui/input';
+import { OfferActionButtons } from '@/shared/ui/offer-action-buttons';
+import {
+  useAcceptOffer,
+  useDeclineOffer,
+} from '@/features/update-job/api/update-job.query';
+import { reportError } from '@/shared/lib/errors';
+import { toast } from 'sonner';
 
 function AppliedJobActions({ jobId }: { jobId: number }) {
   const noResponse = useMarkJobNoResponse();
@@ -174,6 +181,11 @@ function Table() {
                   {t('jobs.table.actions')}
                 </TableHead>
               )}
+              {stage === 'offer' && (
+                <TableHead className="w-[25%] text-center">
+                  {t('jobs.table.actions')}
+                </TableHead>
+              )}
               {isClosedTab && (
                 <TableHead className="w-[20%] text-center">
                   {t('jobs.table.actions')}
@@ -276,6 +288,14 @@ function Table() {
                     <AppliedJobActions jobId={job.id} />
                   </TableCell>
                 )}
+                {stage === 'offer' && (
+                  <TableCell
+                    onClick={(event) => event.stopPropagation()}
+                    className="text-center"
+                  >
+                    <OfferActionCell jobId={job.id} outcome={job.outcome} />
+                  </TableCell>
+                )}
                 {isClosedTab && (
                   <TableCell
                     onClick={(event) => event.stopPropagation()}
@@ -341,6 +361,38 @@ function ClosedJobActions({ jobId }: { jobId: number }) {
 }
 
 export default Table;
+
+function OfferActionCell({
+  jobId,
+  outcome,
+}: {
+  jobId: number;
+  outcome: Job['outcome'];
+}) {
+  const accept = useAcceptOffer();
+  const decline = useDeclineOffer();
+  const { t } = useTranslation();
+  const mutation = (selected: 'accepted' | 'declined') =>
+    selected === 'accepted' ? accept : decline;
+  return (
+    <OfferActionButtons
+      outcome={
+        outcome === 'accepted' || outcome === 'declined' ? outcome : 'pending'
+      }
+      isPending={accept.isPending || decline.isPending}
+      onConfirm={async (selected) => {
+        await mutation(selected).mutateAsync(jobId, {
+          onError: (error) => {
+            const normalized = reportError(error);
+            toast.error(t(normalized.messageKey), {
+              id: 'offer-outcome-error',
+            });
+          },
+        });
+      }}
+    />
+  );
+}
 
 function InterviewTables({ jobs }: { jobs: Job[] }) {
   const { t, i18n } = useTranslation();

@@ -234,6 +234,14 @@
       "sourceLink": "Source Link"
     },
     "offer": {
+      "accept": "Accept offer",
+      "decline": "Decline offer",
+      "confirmDescription": "This will record your decision about this offer.",
+      "confirm": {
+        "accepted": "Accept this offer?",
+        "declined": "Decline this offer?"
+      },
+      "success": { "accepted": "Offer accepted", "declined": "Offer declined" },
       "netSalary": "Net Salary",
       "workMode": "Work Mode",
       "daysInOfficeShort": "days in office",

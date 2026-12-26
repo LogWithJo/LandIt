@@ -7,6 +7,8 @@ import {
   reopenJob,
   updateJob,
   logInterview,
+  acceptOffer,
+  declineOffer,
 } from './update-job.api';
 import { useRouter } from '@tanstack/react-router';
 
@@ -58,6 +60,14 @@ export function useMarkJobRejected() {
 
 export function useReopenJob() {
   return useOutcomeMutation(reopenJob);
+}
+
+export function useAcceptOffer() {
+  return useOutcomeMutation(acceptOffer);
+}
+
+export function useDeclineOffer() {
+  return useOutcomeMutation(declineOffer);
 }
 
 export function useInterviewUpdate() {

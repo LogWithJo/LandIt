@@ -26,9 +26,18 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Progress } from '@/shared/ui/progress';
 import { Separator } from '@/shared/ui/separator';
+import { OfferActionButtons } from '@/shared/ui/offer-action-buttons';
+import {
+  useAcceptOffer,
+  useDeclineOffer,
+} from '@/features/update-job/api/update-job.query';
+import { reportError } from '@/shared/lib/errors';
+import { toast } from 'sonner';
 
 export default function OfferJobPage({ job }: { job: Job }) {
   const { t } = useTranslation();
+  const accept = useAcceptOffer();
+  const decline = useDeclineOffer();
   const offer = job.offer_details;
   if (!offer) return null;
   const money = (value: number) => `${value.toLocaleString()} EGP`;
@@ -52,7 +61,27 @@ export default function OfferJobPage({ job }: { job: Job }) {
           <h1 className="text-3xl font-semibold tracking-tight">{job.title}</h1>
           <p className="text-muted-foreground">{job.company}</p>
         </div>
-        <Badge variant="secondary">{t('jobs.stages.offer')}</Badge>
+        <OfferActionButtons
+          outcome={
+            job.outcome === 'accepted' || job.outcome === 'declined'
+              ? job.outcome
+              : 'pending'
+          }
+          isPending={accept.isPending || decline.isPending}
+          onConfirm={async (selected) => {
+            await (selected === 'accepted' ? accept : decline).mutateAsync(
+              job.id,
+              {
+                onError: (error) => {
+                  const normalized = reportError(error);
+                  toast.error(t(normalized.messageKey), {
+                    id: 'offer-outcome-error',
+                  });
+                },
+              },
+            );
+          }}
+        />
       </header>
       <div className="grid gap-4 md:grid-cols-3">
         <Kpi

@@ -235,6 +235,14 @@
       "sourceLink": "رابط المصدر"
     },
     "offer": {
+      "accept": "قبول العرض",
+      "decline": "رفض العرض",
+      "confirmDescription": "سيتم تسجيل قرارك بشأن هذا العرض.",
+      "confirm": {
+        "accepted": "قبول هذا العرض؟",
+        "declined": "رفض هذا العرض؟"
+      },
+      "success": { "accepted": "تم قبول العرض", "declined": "تم رفض العرض" },
       "netSalary": "صافي الراتب",
       "workMode": "نمط العمل",
       "daysInOfficeShort": "أيام في المكتب",
