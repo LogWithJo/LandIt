@@ -234,6 +234,36 @@
       "applyMethod": "طريقة التقديم",
       "sourceLink": "رابط المصدر"
     },
+    "offer": {
+      "netSalary": "صافي الراتب",
+      "workMode": "نمط العمل",
+      "daysInOfficeShort": "أيام في المكتب",
+      "growthScore": "درجة النمو",
+      "financials": "التفاصيل المالية",
+      "annualBonus": "المكافأة السنوية",
+      "commuteCost": "تكلفة التنقل",
+      "socialInsurance": "التأمينات الاجتماعية",
+      "equipment": "المعدات المتوفرة",
+      "included": "مضمن",
+      "notIncluded": "غير مضمن",
+      "provided": "متوفر",
+      "notProvided": "غير متوفر",
+      "time": "الوقت ونمط العمل",
+      "daysInOffice": "أيام العمل من المكتب",
+      "commuteTime": "مدة التنقل",
+      "workingHours": "ساعات العمل يوميًا",
+      "flexibleHours": "ساعات مرنة",
+      "yes": "نعم",
+      "no": "لا",
+      "benefits": "المزايا والنمو",
+      "pto": "أيام الإجازة",
+      "learning": "ميزانية التعلم",
+      "workModes": {
+        "remote": "عن بُعد",
+        "hybrid": "هجين",
+        "onsite": "من المكتب"
+      }
+    },
     "empty": {
       "title": "لا توجد وظائف بعد",
       "description": "أضف أول وظيفة لبدء متابعة طلبات التقديم الخاصة بك.",

@@ -233,6 +233,36 @@
       "applyMethod": "Apply Method",
       "sourceLink": "Source Link"
     },
+    "offer": {
+      "netSalary": "Net Salary",
+      "workMode": "Work Mode",
+      "daysInOfficeShort": "days in office",
+      "growthScore": "Growth Score",
+      "financials": "Financials",
+      "annualBonus": "Annual Bonus",
+      "commuteCost": "Commute Cost",
+      "socialInsurance": "Social Insurance",
+      "equipment": "Equipment Provided",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "provided": "Provided",
+      "notProvided": "Not provided",
+      "time": "Time & Work Mode",
+      "daysInOffice": "Days in Office",
+      "commuteTime": "Commute Time",
+      "workingHours": "Working Hours / Day",
+      "flexibleHours": "Flexible Hours",
+      "yes": "Yes",
+      "no": "No",
+      "benefits": "Benefits & Growth",
+      "pto": "PTO Days",
+      "learning": "Learning Budget",
+      "workModes": {
+        "remote": "Remote",
+        "hybrid": "Hybrid",
+        "onsite": "On-site"
+      }
+    },
     "empty": {
       "title": "No jobs yet",
       "description": "Add your first job to start tracking your applications.",

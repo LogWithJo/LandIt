@@ -11,12 +11,17 @@ import { AppliedJobActions } from '@/features/update-job/ui/applied-job-actions'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { jobQueryOptions } from '@/entities/jobs/api/jobs.queries';
+import { PendingState, ErrorState } from '@/shared/ui/route-states';
+import OfferJobPage from './offer-job-page';
 
 function JobPage() {
   const { jobId } = useParams({ from: '/_authenticated/jobs/$jobId' });
-  const { data: job } = useQuery(jobQueryOptions(jobId));
   const { t, i18n } = useTranslation();
-  if (!job) return null;
+  const query = useQuery(jobQueryOptions(jobId));
+  const job = query.data;
+  if (query.isPending) return <PendingState />;
+  if (query.isError || !job) return <ErrorState />;
+  if (job.stage === 'offer') return <OfferJobPage job={job} />;
   const formatDate = (date: string) =>
     new Intl.DateTimeFormat(i18n.language, {
       month: 'short',
