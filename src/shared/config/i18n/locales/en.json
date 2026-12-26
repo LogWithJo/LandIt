@@ -5,6 +5,7 @@
     "dashboard": "Dashboard",
     "jobs": "Jobs",
     "newJob": "New Job",
+    "interviews": "Interviews",
     "workspace": "Workspace",
     "english": "English"
   },
@@ -37,6 +38,47 @@
     }
   },
   "dashboard": { "title": "Dashboard" },
+  "interviews": {
+    "title": "Interviews",
+    "filters": {
+      "all": "All",
+      "finished": "Finished",
+      "upcoming": "Upcoming",
+      "Unset": "Unset"
+    },
+    "sections": {
+      "finished": "Finished",
+      "upcoming": "Upcoming",
+      "Unset": "Unset date interviews"
+    },
+    "empty": {
+      "finished": "No interviews finished",
+      "upcoming": "No upcoming interviews",
+      "Unset": "No unset interviews found"
+    },
+    "table": {
+      "job": "Job",
+      "company": "Company",
+      "date": "Interview date",
+      "unset": "Not set",
+      "actions": "Actions"
+    },
+    "actions": {
+      "logOffer": "Log offer",
+      "changeDate": "Change date",
+      "setDate": "Set date",
+      "cancel": "Cancel",
+      "reject": "Reject"
+    },
+    "date": {
+      "setTitle": "Set interview date",
+      "changeTitle": "Change interview date",
+      "label": "Interview date",
+      "confirm": "Confirm"
+    },
+    "toggle": "Toggle interview section",
+    "success": "Interview updated successfully"
+  },
   "newJob": {
     "captureTitle": "Capture a job",
     "captureDescription": "Paste the LinkedIn page text, then add its URL.",

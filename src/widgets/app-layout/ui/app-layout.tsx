@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
 import {
   Briefcase,
+  CalendarDays,
   ChevronUp,
   Home,
   LogOut,
@@ -65,6 +66,7 @@ function AppSidebar() {
     '/dashboard': Home,
     '/settings': Settings,
     '/jobs': Briefcase,
+    '/interviews': CalendarDays,
   } as const;
 
   return (

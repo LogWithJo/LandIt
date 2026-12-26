@@ -49,7 +49,6 @@ function AppliedJobActions({ jobId }: { jobId: number }) {
     <>
       <div className="flex flex-wrap justify-center gap-2">
         {/* Log interview is temporarily disabled until its detail flow is implemented. */}
-        -{' '}
         {/*  <Button
           size="sm"
           variant="outline"
@@ -61,7 +60,7 @@ function AppliedJobActions({ jobId }: { jobId: number }) {
           }
         >
           {t('jobs.table.logInterview')}
-        </Button> */}{' '}
+        </Button> */}
         <Button
           size="sm"
           variant="outline"

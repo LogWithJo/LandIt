@@ -58,3 +58,7 @@ export function useMarkJobRejected() {
 export function useReopenJob() {
   return useOutcomeMutation(reopenJob);
 }
+
+export function useInterviewUpdate() {
+  return useUpdateJob();
+}

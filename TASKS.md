@@ -1,0 +1,10 @@
+- [x] Iterview Page
+- [ ] Log Interview
+- [ ] Log Offer
+- [ ] Offer
+- [ ] About me
+- [ ] CV
+- [ ] Offer Comparison
+- [ ] Dashboard
+- [ ] Recap Screen
+- [ ] Demo for recruiter
