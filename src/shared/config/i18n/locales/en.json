@@ -39,7 +39,49 @@
       "notFound": "Not found"
     }
   },
-  "dashboard": { "title": "Dashboard" },
+  "dashboard": {
+    "title": "Your job search, at a glance",
+    "eyebrow": "Workspace overview",
+    "description": "Track momentum, prepare for what is next, and make confident decisions.",
+    "addJob": "Add a job",
+    "overview": "Job search overview",
+    "viewAll": "View all",
+    "currency": "EGP",
+    "stages": {
+      "saved": "Saved jobs",
+      "applied": "Applied",
+      "interview": "Interviews",
+      "offer": "Offers"
+    },
+    "activity": {
+      "title": "Application activity",
+      "description": "Your application rhythm over the last 12 weeks.",
+      "period": "Last 12 weeks",
+      "older": "12 weeks ago",
+      "today": "Today"
+    },
+    "pipeline": { "title": "Pipeline health" },
+    "responseRate": "Response rate",
+    "responseSubtitle": "Active applications",
+    "funnel": {
+      "title": "Active pipeline",
+      "active": "Active applications",
+      "remaining": "Saved for later"
+    },
+    "offers": {
+      "title": "Offers received",
+      "subtitle": "Total offers tracked"
+    },
+    "interviews": {
+      "title": "Upcoming interviews",
+      "empty": "No upcoming interviews yet.",
+      "open": "Open interview"
+    },
+    "bestOffers": {
+      "title": "Best offers",
+      "empty": "No offers to compare yet."
+    }
+  },
   "offerComparison": {
     "title": "Offer comparison",
     "currency": "EGP",
