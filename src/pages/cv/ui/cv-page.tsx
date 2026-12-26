@@ -52,7 +52,15 @@ function DisplayValue({
       <div className="flex flex-col gap-4">
         {Object.entries(value).map(([key, child]) => (
           <div key={key} className="flex flex-col gap-1">
-            <h3 className={depth ? 'text-sm font-medium' : 'font-medium'}>
+            <h3
+              className={
+                depth === 0
+                  ? 'text-lg font-semibold'
+                  : depth === 1
+                    ? 'font-medium'
+                    : 'text-sm font-medium'
+              }
+            >
               {title(key)}
             </h3>
             <DisplayValue value={child} depth={depth + 1} />

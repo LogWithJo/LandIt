@@ -7,9 +7,8 @@
 - [x] offer action buttons
 - [x] detial job page offer
 - [x] CV Input
-- [ ] CV page
-- [ ] cv new job prompt
-- [ ] CV content changes for job in prompt
+- [x] CV page
+- [x] cv new job prompt
 - [ ] Offer Comparison
 - [ ] Dashboard
 - [ ] Recap Screen
