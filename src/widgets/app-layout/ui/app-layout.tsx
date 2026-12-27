@@ -4,6 +4,7 @@ import {
   Briefcase,
   CalendarDays,
   ChevronUp,
+  GitCompareArrows,
   FileText,
   Home,
   LogOut,
@@ -26,12 +27,13 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
   useSidebar,
 } from '@/shared/ui/sidebar';
 import { TooltipProvider } from '@/shared/ui/tooltip';
 
 function AppSidebar() {
-  const APP_NAME = 'Northstar';
+  const APP_NAME = 'LandIt';
   const { t, i18n } = useTranslation();
   const { setOpenMobile } = useSidebar();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
@@ -69,6 +71,7 @@ function AppSidebar() {
     '/jobs': Briefcase,
     '/interviews': CalendarDays,
     '/cv': FileText,
+    '/offer-comp': GitCompareArrows,
   } as const;
 
   return (
@@ -91,23 +94,6 @@ function AppSidebar() {
         </div>
       </div>
       <SidebarContent>
-        <div className="border-b border-sidebar-border/60 p-3 pb-4 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-3">
-          <SidebarMenu className="group-data-[collapsible=icon]:items-center">
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                className="h-10 justify-center gap-2 px-3 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-0!"
-                render={
-                  <Link to="/jobs/new" onClick={() => setOpenMobile(false)} />
-                }
-              >
-                <Plus aria-hidden="true" className="size-4 shrink-0" />
-                <span className="group-data-[collapsible=icon]:hidden">
-                  {t('nav.newJob')}
-                </span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </div>
         <SidebarGroup className="px-3 py-5 group-data-[collapsible=icon]:px-0">
           <SidebarMenu className="group-data-[collapsible=icon]:items-center">
             {navItems.map((item) => (
@@ -178,12 +164,59 @@ function AppSidebar() {
 }
 
 export function AppLayout({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const pathname = useLocation({ select: (location) => location.pathname });
   return (
     <TooltipProvider>
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
-          <main className="p-4">{children}</main>
+          <header className="flex h-14 items-center justify-between border-b px-4 md:hidden">
+            <SidebarTrigger
+              className="size-10"
+              aria-label="Open navigation menu"
+            />
+            {pathname.startsWith('/cv') ||
+            pathname.startsWith('/offer-comp') ||
+            pathname.startsWith('/settings') ? (
+              <div className="min-w-0 text-center">
+                <p className="text-sm font-semibold tracking-tight">
+                  {pathname.startsWith('/cv')
+                    ? 'CV'
+                    : pathname.startsWith('/offer-comp')
+                      ? 'Offer comparison'
+                      : 'Settings'}
+                </p>
+              </div>
+            ) : (
+              <span className="text-sm font-semibold tracking-tight">
+                {pathname.startsWith('/jobs')
+                  ? t('nav.jobs')
+                  : pathname.startsWith('/interviews')
+                    ? t('nav.interviews')
+                    : 'LandIt'}
+              </span>
+            )}
+            {pathname.startsWith('/cv') ? (
+              <Button
+                nativeButton={false}
+                render={<Link to="/edit-cv" />}
+                className="h-9 px-2.5 text-xs"
+              >
+                Edit CV
+              </Button>
+            ) : (
+              <Button
+                nativeButton={false}
+                render={<Link to="/jobs/new" />}
+                className="h-9 gap-1.5 px-2.5"
+              >
+                <Plus aria-hidden="true" className="size-4" />
+                <span className="text-xs">{t('dashboard.addJob')}</span>
+              </Button>
+            )}
+          </header>
+          <main className="min-w-0 overflow-x-hidden p-4">{children}</main>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

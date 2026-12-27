@@ -6,3 +6,6 @@ graphify-out/
 .env.*
 !.env.example
 .DS_Store
+auth.json
+save-auth.mjs
+ui-audit.mjs

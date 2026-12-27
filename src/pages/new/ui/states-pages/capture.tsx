@@ -78,7 +78,7 @@ function Capture({
         </Alert>
       )}
       <label className="block space-y-2 text-sm font-medium">
-        <span className="flex w-full flex-wrap items-center justify-between gap-3">
+        <span className="flex w-full flex-wrap items-center justify-between gap-3 whitespace-nowrap">
           <span className="inline-flex items-center gap-2">
             <FileText
               className="size-4 text-muted-foreground"
@@ -87,18 +87,22 @@ function Capture({
             {t('newJob.linkedinPageText')}
           </span>
           <span className="flex flex-wrap items-center gap-1.5 font-normal text-muted-foreground">
-            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-foreground opacity-60 shadow-sm">
+            <kbd className="hidden rounded border border-border bg-muted px-2 py-1 font-mono text-xs text-muted-foreground shadow-sm sm:inline-flex">
               {t('newJob.copySelectShortcut')}
             </kbd>
-            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-foreground opacity-60 shadow-sm">
+            <kbd className="hidden rounded border border-border bg-muted px-2 py-1 font-mono text-xs text-muted-foreground shadow-sm sm:inline-flex">
               {t('newJob.copyCopyShortcut')}
             </kbd>
-            <span className="mx-1 h-4 w-px bg-border" aria-hidden="true" />
+            <span
+              className="mx-1 hidden h-4 w-px bg-border md:block"
+              aria-hidden="true"
+            />
             <FeedbackButton
               label={t('newJob.pasteClipboard')}
               doneLabel={t('newJob.pastedClipboard')}
               icon={<Clipboard aria-hidden="true" />}
               onAction={handlePaste}
+              className="border border-border/80 bg-transparent text-foreground hover:bg-muted"
             />
             {rawText.length > 0 && (
               <Button
@@ -120,19 +124,20 @@ function Capture({
           onChange={(event) => setRawText(event.target.value)}
           placeholder={t('newJob.pasteLinkedInText')}
           aria-label={t('newJob.linkedinPageText')}
+          spellCheck={false}
           maxLength={20000}
           rows={12}
-          className="h-[160px] min-h-[160px] max-h-[160px] resize-none overflow-y-auto leading-relaxed"
+          className="h-[200px] overflow-y-auto resize-none border-input bg-background leading-relaxed shadow-sm focus-visible:ring-2 md:h-[320px] [scrollbar-width:thin]"
         />
         <span className="block text-end text-xs font-normal text-muted-foreground">
           {t('newJob.textCharacterCount', { count: rawText.length })}
         </span>
-        <span className="block text-sm font-normal text-muted-foreground">
+        <span className="hidden text-sm font-normal text-muted-foreground md:block">
           {t('newJob.copyTip')}
         </span>
       </label>
       <label className="block space-y-2 text-sm font-medium">
-        <span className="flex w-full items-center justify-between gap-3">
+        <span className="flex w-full items-center justify-between gap-3 whitespace-nowrap">
           <span className="flex items-center gap-2">
             <Link className="size-4 text-muted-foreground" aria-hidden="true" />
             {t('newJob.jobUrl')}
@@ -152,7 +157,7 @@ function Capture({
             onChange={(event) => setJobUrl(event.target.value)}
             placeholder={t('newJob.urlPlaceholder')}
             aria-label={t('newJob.jobUrl')}
-            className="pe-10"
+            className="min-h-11 pe-10 border-input bg-background shadow-sm focus-visible:ring-2"
           />
           {isValidJobUrl && (
             <CheckCircle2
@@ -162,15 +167,19 @@ function Capture({
           )}
         </span>
       </label>
-      <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-4">
-        <span className="text-sm text-muted-foreground">
+      <div className="flex flex-col items-stretch gap-3 border-t border-border/60 pt-4 md:flex-row md:items-center md:justify-between md:gap-4">
+        <span className="text-center text-xs text-muted-foreground md:text-start md:text-sm">
           {t('newJob.stepProgress', { current: 1, total: 3 })}
           <span className="mx-2" aria-hidden="true">
             ·
           </span>
           {t('newJob.nextStep', { step: t('newJob.parseTitle') })}
         </span>
-        <Button type="submit" disabled={!rawText.trim() || !jobUrl.trim()}>
+        <Button
+          className="min-h-11 w-full justify-center disabled:cursor-not-allowed disabled:opacity-50 md:w-auto"
+          type="submit"
+          disabled={!rawText.trim() || !jobUrl.trim()}
+        >
           {t('newJob.continue')}
           <ArrowRight data-icon="inline-end" aria-hidden="true" />
         </Button>

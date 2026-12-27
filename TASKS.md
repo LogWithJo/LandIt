@@ -9,9 +9,8 @@
 - [x] CV Input
 - [x] CV page
 - [x] cv new job prompt
-- [ ] Offer Comparison
-- [ ] Dashboard
-- [ ] Recap Screen
+- [x] Offer Comparison
+- [x] Dashboard
 - [ ] UI
 
 # TESTS

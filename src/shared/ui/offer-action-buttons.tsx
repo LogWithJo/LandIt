@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { Loader2, MoreHorizontal } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import {
@@ -12,6 +12,12 @@ import {
   DialogTitle,
 } from '@/shared/ui/dialog';
 import { SuccessMsg } from '@/shared/ui/success-msg';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/shared/ui/dropdown-menu';
 
 type OfferOutcome = 'pending' | 'accepted' | 'declined';
 type OfferActionButtonsProps = {
@@ -66,7 +72,7 @@ export function OfferActionButtons({
           )}
         </Badge>
       ) : (
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex items-center justify-center gap-2">
           <Button
             size="sm"
             onClick={() => setAction('accepted')}
@@ -74,14 +80,25 @@ export function OfferActionButtons({
           >
             {t('jobs.offer.accept')}
           </Button>
-          <Button
-            size="sm"
-            variant="destructive"
-            onClick={() => setAction('declined')}
-            disabled={isPending}
-          >
-            {t('jobs.offer.decline')}
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-label={t('jobs.table.actions')}
+                  disabled={isPending}
+                />
+              }
+            >
+              <MoreHorizontal />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => setAction('declined')}>
+                {t('jobs.offer.decline')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       )}
       <Dialog

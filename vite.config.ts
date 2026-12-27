@@ -13,6 +13,6 @@ export default defineConfig({
       generatedRouteTree: './src/app/routeTree.gen.ts',
     }),
   ],
-  server: { port: 5173 },
+  server: { port: 5173, host: true, strictPort: true },
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
 });

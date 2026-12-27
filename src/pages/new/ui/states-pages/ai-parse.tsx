@@ -82,8 +82,8 @@ function AIParse({
     <div className="space-y-6">
       <div className="space-y-7">
         <section className="space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="whitespace-nowrap text-sm font-semibold">
               <span className="me-2 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs text-primary">
                 1
               </span>
@@ -94,15 +94,16 @@ function AIParse({
               doneLabel={t('newJob.copiedPrompt')}
               icon={<Copy aria-hidden="true" />}
               onAction={handleCopyPrompt}
+              className="shrink-0 whitespace-nowrap px-2.5"
             />
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2">
             {AI_PROVIDERS.map((provider, index) => (
               <Button
                 key={provider.id}
                 nativeButton={false}
                 variant={index === 0 ? 'default' : 'outline'}
-                className="h-11 w-full"
+                className="h-10 w-full text-sm"
                 render={
                   <a
                     href={buildAiPromptUrl(provider.id, pageContent, jobUrl)}
@@ -111,7 +112,10 @@ function AIParse({
                   />
                 }
               >
-                {t('newJob.openIn')} {provider.label}
+                <span className="md:hidden">{provider.label} ↗</span>
+                <span className="hidden md:inline">
+                  {t('newJob.openIn')} {provider.label}
+                </span>
                 <ExternalLink data-icon="inline-end" aria-hidden="true" />
               </Button>
             ))}
@@ -155,7 +159,7 @@ function AIParse({
             }}
             placeholder={t('newJob.pasteJsonOutput')}
             aria-label={t('newJob.aiJsonOutput')}
-            className="h-[160px] min-h-[160px] max-h-[160px] resize-none overflow-y-auto font-mono text-xs leading-relaxed"
+            className="h-[160px] min-h-[160px] max-h-[160px] resize-none overflow-y-auto border-border/60 bg-background/60 font-mono text-xs leading-relaxed"
           />
           <div className="flex items-center gap-2 text-sm">
             {isValidJson ? (
@@ -182,26 +186,34 @@ function AIParse({
         </section>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-4">
-        <Button type="button" variant="ghost" onClick={onBack}>
-          <ArrowLeft data-icon="inline-start" aria-hidden="true" />
-          {t('newJob.back')}
-        </Button>
-        <span className="text-sm text-muted-foreground">
+      <div className="flex flex-col gap-2.5 border-t border-border/60 pt-4 md:flex-row md:items-center md:justify-between md:gap-4">
+        <span className="order-1 text-center text-xs text-muted-foreground md:order-2 md:text-sm">
           {t('newJob.stepProgress', { current: 2, total: 3 })}
           <span className="mx-2" aria-hidden="true">
             ·
           </span>
           {t('newJob.nextStep', { step: t('newJob.confirmStepLabel') })}
         </span>
-        <Button
-          type="button"
-          onClick={handleConfirmJson}
-          disabled={!isValidJson}
-        >
-          {t('newJob.confirmJson')}
-          <ArrowRight data-icon="inline-end" aria-hidden="true" />
-        </Button>
+        <div className="order-2 flex w-full items-center gap-2.5 md:order-1 md:w-auto">
+          <Button
+            type="button"
+            variant="outline"
+            className="shrink-0"
+            onClick={onBack}
+          >
+            <ArrowLeft data-icon="inline-start" aria-hidden="true" />
+            {t('newJob.back')}
+          </Button>
+          <Button
+            type="button"
+            className="flex-1 justify-center md:flex-none"
+            onClick={handleConfirmJson}
+            disabled={!isValidJson}
+          >
+            {t('newJob.confirmJson')}
+            <ArrowRight data-icon="inline-end" aria-hidden="true" />
+          </Button>
+        </div>
       </div>
     </div>
   );

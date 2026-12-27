@@ -58,7 +58,8 @@
       "description": "Your application rhythm over the last 12 weeks.",
       "period": "Last 12 weeks",
       "older": "12 weeks ago",
-      "today": "Today"
+      "today": "Today",
+      "lowData": "{{count}} application this week — keep the momentum going"
     },
     "pipeline": { "title": "Pipeline health" },
     "responseRate": "Response rate",
@@ -175,7 +176,7 @@
     "sections": {
       "finished": "Finished",
       "upcoming": "Upcoming",
-      "Unset": "Unset date interviews"
+      "Unset": "Unset date"
     },
     "empty": {
       "finished": "No interviews finished",

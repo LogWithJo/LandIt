@@ -2,6 +2,7 @@ import { Link, useParams } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
@@ -52,15 +53,17 @@ function JobPage() {
       <Card>
         <CardHeader className="flex flex-col gap-5 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-2">
-            <CardTitle className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            <CardTitle className="text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
               {job.title}
             </CardTitle>
-            <p className="text-base text-muted-foreground">
-              {job.company}
-              <span aria-hidden="true"> · </span>
-              {t(`jobs.applyTypes.${job.apply_type}`)}
-              <span aria-hidden="true"> · </span>
-              {t('jobs.detail.savedOn', { date: formatDate(job.saved_at) })}
+            <p className="flex flex-wrap items-center gap-2 text-base text-muted-foreground">
+              <span>{job.company}</span>
+              <Badge variant="outline" className="text-xs">
+                {t(`jobs.applyTypes.${job.apply_type}`)}
+              </Badge>
+              <span className="text-sm">
+                {t('jobs.detail.savedOn', { date: formatDate(job.saved_at) })}
+              </span>
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:shrink-0">
@@ -89,7 +92,7 @@ function JobPage() {
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(16rem,0.8fr)]">
-        <Card>
+        <Card className="order-2 lg:order-1">
           <CardHeader className="px-6 pt-6 sm:px-8 sm:pt-8">
             <CardTitle
               id="job-description-title"
@@ -107,7 +110,7 @@ function JobPage() {
           </CardContent>
         </Card>
 
-        <Card className="self-start lg:sticky lg:top-6">
+        <Card className="order-1 self-start lg:order-2 lg:sticky lg:top-6">
           <CardHeader className="px-6 pt-6 sm:px-8 sm:pt-8">
             <CardTitle
               id="application-status-title"
@@ -179,6 +182,7 @@ function DescriptionContent({
   description: string | null;
   fallback: string;
 }) {
+  const [expanded, setExpanded] = useState(false);
   if (!description) {
     return (
       <p className="text-sm leading-7 text-muted-foreground">{fallback}</p>
@@ -232,7 +236,24 @@ function DescriptionContent({
     index += 1;
   }
 
-  return <div className="flex flex-col gap-2">{content}</div>;
+  return (
+    <>
+      <div
+        className={`flex flex-col gap-2 ${expanded ? '' : 'line-clamp-8'} md:line-clamp-none`}
+      >
+        {content}
+      </div>
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="mt-3 px-0 text-primary md:hidden"
+        onClick={() => setExpanded((value) => !value)}
+      >
+        {expanded ? 'Show less' : 'Read more'}
+      </Button>
+    </>
+  );
 }
 
 function StatusRow({

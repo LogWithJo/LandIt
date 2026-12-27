@@ -17,7 +17,14 @@ const fsdRules = layers.slice(0, -1).map((layer, i) => ({
 }));
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'src/app/routeTree.gen.ts'],
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      'src/app/routeTree.gen.ts',
+      'auth.json',
+      'save-auth.mjs',
+      'ui-audit.mjs',
+    ],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     plugins: { 'react-hooks': reactHooks, 'import-x': importX },
     rules: {

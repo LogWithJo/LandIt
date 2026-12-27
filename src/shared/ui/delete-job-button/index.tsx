@@ -17,7 +17,7 @@ export function DeleteJobButton({
       disabled={disabled}
       onClick={onClick}
       aria-label={label}
-      className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+      className="size-11 text-destructive hover:bg-destructive/10 hover:text-destructive"
     >
       <Trash2 />
     </Button>

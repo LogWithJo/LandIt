@@ -1,7 +1,7 @@
-import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, MoreHorizontal } from 'lucide-react';
 import {
   Table as ShadcnTable,
   TableBody,
@@ -47,6 +47,12 @@ import {
 } from '@/features/update-job/api/update-job.query';
 import { reportError } from '@/shared/lib/errors';
 import { toast } from 'sonner';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/shared/ui/dropdown-menu';
 
 function AppliedJobActions({ jobId }: { jobId: number }) {
   const noResponse = useMarkJobNoResponse();
@@ -58,7 +64,7 @@ function AppliedJobActions({ jobId }: { jobId: number }) {
 
   return (
     <>
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex items-center justify-center gap-2">
         {/* Log interview is temporarily disabled until its detail flow is implemented. */}
         <Button
           size="sm"
@@ -72,20 +78,27 @@ function AppliedJobActions({ jobId }: { jobId: number }) {
         >
           {t('jobs.table.logInterview')}
         </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => setAction('no_response')}
-        >
-          {t('jobs.table.noResponse')}
-        </Button>
-        <Button
-          size="sm"
-          variant="destructive"
-          onClick={() => setAction('rejected')}
-        >
-          {t('jobs.table.rejected')}
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                size="sm"
+                variant="outline"
+                aria-label={t('jobs.table.actions')}
+              />
+            }
+          >
+            <MoreHorizontal />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => setAction('no_response')}>
+              {t('jobs.table.noResponse')}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => setAction('rejected')}>
+              {t('jobs.table.rejected')}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <Dialog
         open={action !== null}
@@ -137,7 +150,14 @@ function Table() {
   const isClosedTab = search.view === 'closed';
 
   if (stage === 'interview') {
-    return <InterviewTables jobs={data} />;
+    return (
+      <>
+        <MobileJobCards jobs={data} stage={stage} isClosedTab={false} />
+        <div className="hidden md:block">
+          <InterviewTables jobs={data} />
+        </div>
+      </>
+    );
   }
 
   const formatDate = (date: string) =>
@@ -152,48 +172,44 @@ function Table() {
 
   return (
     <TooltipProvider>
-      <div className="overflow-hidden rounded-xl border border-border/60 bg-card/40">
-        <ShadcnTable className="table-fixed">
+      <MobileJobCards jobs={data} stage={stage} isClosedTab={isClosedTab} />
+      <div className="hidden min-w-0 overflow-x-auto rounded-xl border border-border/60 bg-card/40 md:block">
+        <ShadcnTable className="min-w-[760px]">
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[35%] ps-6">
+              <TableHead className="w-[35%] ps-6 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {t('jobs.table.title')}
               </TableHead>
-              <TableHead className="w-[25%]">
+              <TableHead className="w-[25%] text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {t('jobs.table.company')}
               </TableHead>
-              <TableHead className="w-[15%] text-center">
+              <TableHead className="w-[15%] text-center text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {t('jobs.table.applyType')}
               </TableHead>
-              <TableHead className="w-[15%] text-center">
+              <TableHead className="w-[15%] text-center text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {t(isClosedTab ? 'jobs.table.outcomeAt' : 'jobs.table.savedAt')}
               </TableHead>
-              <TableHead className="w-[10%] pe-6 text-center">
+              <TableHead className="w-auto whitespace-nowrap pe-6 text-center text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {t('jobs.table.link')}
               </TableHead>
               {isSavedTab && !isClosedTab && (
-                <TableHead className="w-[10%] pe-6 text-center">
-                  {t('jobs.table.apply')}
+                <TableHead className="w-[15%] pe-6 text-center text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {t('jobs.table.actions')}
                 </TableHead>
               )}
               {isAppliedTab && (
-                <TableHead className="w-[25%] text-center">
+                <TableHead className="w-[25%] text-center text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   {t('jobs.table.actions')}
                 </TableHead>
               )}
               {stage === 'offer' && (
-                <TableHead className="w-[25%] text-center">
+                <TableHead className="w-[25%] text-center text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   {t('jobs.table.actions')}
                 </TableHead>
               )}
               {isClosedTab && (
-                <TableHead className="w-[20%] text-center">
+                <TableHead className="w-[20%] text-center text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   {t('jobs.table.actions')}
-                </TableHead>
-              )}
-              {isSavedTab && (
-                <TableHead className="w-[10%] pe-6 text-center">
-                  {t('jobs.table.delete')}
                 </TableHead>
               )}
             </TableRow>
@@ -232,15 +248,15 @@ function Table() {
                   });
                 }}
               >
-                <TableCell className="ps-6 font-bold">
+                <TableCell className="break-words ps-6 font-medium text-foreground">
                   <Tooltip>
-                    <TooltipTrigger className="block max-w-full truncate text-start capitalize">
+                    <TooltipTrigger className="block max-w-full break-words text-start capitalize">
                       {job.title}
                     </TooltipTrigger>
                     <TooltipContent side="top">{job.title}</TooltipContent>
                   </Tooltip>
                 </TableCell>
-                <TableCell className="truncate capitalize">
+                <TableCell className="max-w-56 break-words capitalize">
                   {job.company}
                 </TableCell>
                 <TableCell className="text-center">
@@ -250,8 +266,8 @@ function Table() {
                     }
                     className={
                       job.apply_type === 'easy_apply'
-                        ? 'border-primary/30 bg-primary/15 text-indigo-300'
-                        : undefined
+                        ? 'border-teal-500/20 bg-teal-500/10 text-teal-700 dark:text-teal-300'
+                        : 'whitespace-nowrap'
                     }
                   >
                     {t(`jobs.applyTypes.${job.apply_type}`)}
@@ -269,7 +285,7 @@ function Table() {
                     nativeButton={false}
                     variant="ghost"
                     size="icon"
-                    className="text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                    className="size-11 text-muted-foreground hover:bg-primary/10 hover:text-primary"
                     render={
                       <a href={job.url} target="_blank" rel="noreferrer" />
                     }
@@ -279,8 +295,11 @@ function Table() {
                   </Button>
                 </TableCell>
                 {isSavedTab && !isClosedTab && (
-                  <TableCell className="pe-6 text-center">
-                    <ApplyButton jobId={job.id} jobUrl={job.url} size="sm" />
+                  <TableCell className="w-auto whitespace-nowrap pe-6 text-center">
+                    <div className="flex items-center justify-center gap-2">
+                      <ApplyButton jobId={job.id} jobUrl={job.url} size="sm" />
+                      <DeleteSavedJobButton jobId={job.id} />
+                    </div>
                   </TableCell>
                 )}
                 {isAppliedTab && (
@@ -304,17 +323,145 @@ function Table() {
                     <ClosedJobActions jobId={job.id} />
                   </TableCell>
                 )}
-                {isSavedTab && (
-                  <TableCell className="pe-6 text-center">
-                    <DeleteSavedJobButton jobId={job.id} />
-                  </TableCell>
-                )}
               </TableRow>
             ))}
           </TableBody>
         </ShadcnTable>
       </div>
     </TooltipProvider>
+  );
+}
+
+function MobileJobCards({
+  jobs,
+  stage,
+  isClosedTab,
+}: {
+  jobs: Job[];
+  stage: string;
+  isClosedTab: boolean;
+}) {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const dateLabel = (job: Job) =>
+    new Intl.DateTimeFormat(i18n.language, {
+      month: 'short',
+      day: 'numeric',
+    }).format(
+      new Date(isClosedTab ? (job.outcome_at ?? job.saved_at) : job.saved_at),
+    );
+  if (!jobs.length) return null;
+  return (
+    <div className="space-y-3 md:hidden">
+      {jobs.map((job) => (
+        <article
+          key={job.id}
+          className="space-y-3 rounded-xl border border-border/60 bg-card p-4"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <p className="font-semibold text-foreground">{job.title}</p>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="size-8 shrink-0"
+                    aria-label={t('jobs.table.actions')}
+                  />
+                }
+              >
+                <MoreHorizontal />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {stage === 'applied' && (
+                  <>
+                    <DropdownMenuItem
+                      onSelect={() =>
+                        navigate({
+                          to: '/jobs/$jobId/log-interview',
+                          params: { jobId: String(job.id) },
+                        })
+                      }
+                    >
+                      {t('jobs.table.logInterview')}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      {t('jobs.table.noResponse')}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      {t('jobs.table.rejected')}
+                    </DropdownMenuItem>
+                  </>
+                )}
+                {stage === 'offer' && (
+                  <DropdownMenuItem>{t('jobs.offer.decline')}</DropdownMenuItem>
+                )}
+                {isClosedTab && (
+                  <DropdownMenuItem>{t('jobs.table.delete')}</DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+            <span>{job.company}</span>
+            <span aria-hidden="true">·</span>
+            <span>{dateLabel(job)}</span>
+            <Badge
+              className={
+                job.apply_type === 'easy_apply'
+                  ? 'border-teal-500/20 bg-teal-500/10 text-teal-600 dark:text-teal-400'
+                  : ''
+              }
+              variant="outline"
+            >
+              {t(`jobs.applyTypes.${job.apply_type}`)}
+            </Badge>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <Button
+              nativeButton={false}
+              variant="ghost"
+              size="icon"
+              className="size-9 text-muted-foreground"
+              render={<a href={job.url} target="_blank" rel="noreferrer" />}
+              aria-label={t('jobs.table.openLink')}
+            >
+              <ExternalLink />
+            </Button>
+            {stage === 'saved' && !isClosedTab && (
+              <ApplyButton jobId={job.id} jobUrl={job.url} size="sm" />
+            )}
+            {stage === 'applied' && (
+              <Button
+                size="sm"
+                onClick={() =>
+                  navigate({
+                    to: '/jobs/$jobId/log-interview',
+                    params: { jobId: String(job.id) },
+                  })
+                }
+              >
+                {t('jobs.table.logInterview')}
+              </Button>
+            )}
+            {stage === 'interview' && (
+              <Button
+                size="sm"
+                nativeButton={false}
+                render={<Link to="/interviews" />}
+              >
+                {t('interviews.actions.changeDate')}
+              </Button>
+            )}
+            {stage === 'offer' && (
+              <OfferActionCell jobId={job.id} outcome={job.outcome} />
+            )}
+            {isClosedTab && <ClosedJobActions jobId={job.id} />}
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -446,18 +593,9 @@ function InterviewTables({ jobs }: { jobs: Job[] }) {
           </Button>
         )}
         {category === 'upcoming' && (
-          <>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => openDate(job, 'change')}
-            >
-              {t('interviews.actions.changeDate')}
-            </Button>
-            <Button size="sm" variant="outline" onClick={() => cancel(job)}>
-              {t('interviews.actions.cancel')}
-            </Button>
-          </>
+          <Button size="sm" onClick={() => openDate(job, 'change')}>
+            {t('interviews.actions.changeDate')}
+          </Button>
         )}
         {category === 'unset' && (
           <Button
@@ -468,22 +606,52 @@ function InterviewTables({ jobs }: { jobs: Job[] }) {
             {t('interviews.actions.setDate')}
           </Button>
         )}
-        <Button size="sm" variant="destructive" onClick={() => reject(job)}>
-          {t('interviews.actions.reject')}
-        </Button>
+        {category !== 'unset' && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-label={t('jobs.table.actions')}
+                />
+              }
+            >
+              <MoreHorizontal />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {category === 'upcoming' && (
+                <DropdownMenuItem onSelect={() => cancel(job)}>
+                  {t('interviews.actions.cancel')}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onSelect={() => reject(job)}>
+                {t('interviews.actions.reject')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </>
     );
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border/60 bg-card/40">
-      <ShadcnTable className="table-fixed">
+    <div className="min-w-0 overflow-x-auto rounded-xl border border-border/60 bg-card/40">
+      <ShadcnTable className="table-fixed min-w-[640px]">
         <TableHeader>
           <TableRow>
-            <TableHead>{t('interviews.table.job')}</TableHead>
-            <TableHead>{t('interviews.table.company')}</TableHead>
-            <TableHead>{t('interviews.table.date')}</TableHead>
-            <TableHead>{t('interviews.table.actions')}</TableHead>
+            <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {t('interviews.table.job')}
+            </TableHead>
+            <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {t('interviews.table.company')}
+            </TableHead>
+            <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {t('interviews.table.date')}
+            </TableHead>
+            <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {t('interviews.table.actions')}
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

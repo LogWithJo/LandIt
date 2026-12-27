@@ -12,7 +12,6 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from '@/shared/ui/card';
 import { Input } from '@/shared/ui/input';
 import { PendingState, ErrorState } from '@/shared/ui/route-states';
@@ -72,12 +71,11 @@ export default function LogInterviewPage() {
         <h1 className="text-3xl font-semibold">{t('logInterview.title')}</h1>
         <p className="text-muted-foreground">{t('logInterview.subtitle')}</p>
       </header>
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('logInterview.cardTitle')}</CardTitle>
+      <Card className="max-md:space-y-4 max-md:rounded-xl max-md:border max-md:border-border/60 max-md:bg-card max-md:p-4">
+        <CardHeader className="max-md:p-0">
           <CardDescription>{t('logInterview.helper')}</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-2">
+        <CardContent className="flex flex-col gap-2 max-md:p-0">
           <label htmlFor="interview-at" className="text-sm font-medium">
             {t('logInterview.label')}
           </label>
@@ -94,16 +92,21 @@ export default function LogInterviewPage() {
             </p>
           )}
         </CardContent>
-        <CardFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <CardFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end max-md:mt-5 max-md:w-full max-md:p-0 max-md:gap-2.5">
           <Button
-            variant="outline"
+            variant="ghost"
+            className="h-11 w-full justify-center"
             onClick={() =>
               void navigate({ to: '/jobs/$jobId', params: { jobId } })
             }
           >
             {t('logInterview.cancel')}
           </Button>
-          <Button disabled={!date || mutation.isPending} onClick={submit}>
+          <Button
+            className="h-11 w-full justify-center"
+            disabled={!date || mutation.isPending}
+            onClick={submit}
+          >
             {t('logInterview.confirm')}
           </Button>
         </CardFooter>

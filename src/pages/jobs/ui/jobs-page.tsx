@@ -6,12 +6,13 @@ import { JobsPagination } from './jobs-pagination';
 function JobsPage() {
   return (
     <>
-      <div className="space-y-4">
+      <div className="min-w-0 space-y-4 px-0 py-0 md:px-2 lg:px-4">
         <PageHeader
           title="Jobs"
           description="Manage and track your saved job applications."
-          showNewJob={false}
+          showNewJob={true}
           showSidebarTrigger={true}
+          className="hidden md:flex"
         />
         <Filters />
         <Table />
