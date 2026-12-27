@@ -79,7 +79,11 @@ export default function OfferComparisonPage() {
                   return job ? (
                     <BestOfferCard key={job.id} job={job} rank={index + 1} />
                   ) : (
-                    <PodiumPlaceholder key={index} rank={index + 1} />
+                    <PodiumPlaceholder
+                      key={index}
+                      rank={index + 1}
+                      compact={index === 2 && bestOffers.length === 2}
+                    />
                   );
                 })}
               </div>
@@ -259,8 +263,8 @@ function BestOfferCard({ job, rank }: { job: Job; rank: number }) {
         rank === 1
           ? 'order-1 col-span-2 min-h-0 rounded-xl border-primary/50 bg-card p-4 shadow-sm ring-1 ring-primary/20 md:order-2 md:col-span-1 md:min-h-[260px] md:p-0 md:py-8'
           : rank === 2
-            ? 'order-2 min-h-0 rounded-xl border-border/60 bg-card/70 p-3 text-muted-foreground md:order-1 md:min-h-[220px] md:p-0 md:py-6'
-            : 'order-3 min-h-0 rounded-xl border-border/40 bg-card/40 p-3 text-muted-foreground md:min-h-[190px] md:p-0 md:py-5'
+            ? 'order-2 col-span-2 min-h-0 rounded-xl border-border/60 bg-card/70 p-3 text-muted-foreground md:order-1 md:col-span-1 md:min-h-[220px] md:p-0 md:py-6'
+            : 'order-3 col-span-2 min-h-0 rounded-xl border-border/40 bg-card/40 p-3 text-muted-foreground md:col-span-1 md:min-h-[190px] md:p-0 md:py-5'
       }
     >
       <CardHeader className="p-0 pb-2.5 md:p-6 md:pb-4">
@@ -323,11 +327,17 @@ function BestOfferCard({ job, rank }: { job: Job; rank: number }) {
   );
 }
 
-function PodiumPlaceholder({ rank }: { rank: number }) {
+function PodiumPlaceholder({
+  rank,
+  compact = false,
+}: {
+  rank: number;
+  compact?: boolean;
+}) {
   const place = rank === 1 ? '1st' : rank === 2 ? '2nd' : '3rd';
   return (
     <Card
-      className={`${rank === 1 ? 'order-1 col-span-2 md:order-2 md:col-span-1 md:min-h-[260px]' : rank === 2 ? 'order-2 md:order-1 md:min-h-[220px]' : 'order-3 md:min-h-[190px]'} flex min-h-[110px] flex-col items-center justify-center rounded-xl border-dashed border-border/50 bg-transparent px-3 py-4 text-center text-muted-foreground/60 md:px-0 md:py-0`}
+      className={`${compact ? 'order-3 col-span-2 min-h-[72px] py-3 md:min-h-[190px] md:py-0' : rank === 1 ? 'order-1 col-span-2 md:order-2 md:col-span-1 md:min-h-[260px]' : rank === 2 ? 'order-2 md:order-1 md:min-h-[220px]' : 'order-3 min-h-[110px] md:min-h-[190px]'} flex flex-col items-center justify-center rounded-xl border-dashed border-border/50 bg-transparent px-3 text-center text-muted-foreground/60 md:px-0`}
     >
       <p className="font-semibold">{place} Place</p>
       <p className="mt-1 text-sm">Add more offers to compare</p>
