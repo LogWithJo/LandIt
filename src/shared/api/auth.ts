@@ -1,4 +1,5 @@
 import type { AuthProvider } from '../config/auth';
+import { env } from '../config/env';
 import { supabase } from './supabase';
 
 export async function getSession() {
@@ -16,6 +17,18 @@ export async function getProfile(userId: string) {
     .maybeSingle();
   if (result.error) throw result.error;
   return result.data;
+}
+
+export async function signInAsRecruiter() {
+  if (!supabase) throw new Error('Supabase is not configured');
+  if (!env.VITE_RECRUITER_DEMO_EMAIL || !env.VITE_RECRUITER_DEMO_PASSWORD) {
+    throw new Error('Recruiter demo credentials are not configured');
+  }
+  const { error } = await supabase.auth.signInWithPassword({
+    email: env.VITE_RECRUITER_DEMO_EMAIL,
+    password: env.VITE_RECRUITER_DEMO_PASSWORD,
+  });
+  if (error) throw error;
 }
 
 export async function signInWith(

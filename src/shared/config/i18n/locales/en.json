@@ -16,6 +16,10 @@
     "error": "Sign-in failed. Please try again.",
     "continueWith": "Continue with {{provider}}"
   },
+  "landing": {
+    "recruiterLogin": "Login as recruiter",
+    "recruiterLoginError": "Recruiter demo login failed. Check the demo account configuration."
+  },
   "settings": {
     "profile": "Profile",
     "theme": "Theme",

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   BarChart3,
@@ -14,7 +15,7 @@ import {
   Target,
   Zap,
 } from 'lucide-react';
-import { getSession } from '@/shared/api/auth';
+import { getSession, signInAsRecruiter } from '@/shared/api/auth';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 
@@ -153,13 +154,27 @@ function DashboardPreview() {
 }
 function LandingPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [activeView, setActiveView] = useState(0);
   const [pending, setPending] = useState(false);
+  const [recruiterError, setRecruiterError] = useState(false);
   const start = async () => {
     setPending(true);
     const session = await getSession();
     await navigate({ to: session ? '/jobs' : '/login' });
     setPending(false);
+  };
+  const recruiterLogin = async () => {
+    setPending(true);
+    setRecruiterError(false);
+    try {
+      await signInAsRecruiter();
+      await navigate({ to: '/jobs' });
+    } catch {
+      setRecruiterError(true);
+    } finally {
+      setPending(false);
+    }
   };
   const active = views[activeView];
   return (
@@ -205,7 +220,7 @@ function LandingPage() {
           Landit brings your job search into focus. Track opportunities, sharpen
           your story, and make better decisions from one thoughtful workspace.
         </p>
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button
             className="h-11 px-5 shadow-lg shadow-primary/20"
             onClick={start}
@@ -213,7 +228,20 @@ function LandingPage() {
           >
             Get Started <ArrowRight data-icon="inline-end" />
           </Button>
+          <Button
+            disabled={pending}
+            onClick={recruiterLogin}
+            size="lg"
+            variant="outline"
+          >
+            {t('landing.recruiterLogin')}
+          </Button>
         </div>
+        {recruiterError && (
+          <p className="mt-3 text-sm text-destructive" role="alert">
+            {t('landing.recruiterLoginError')}
+          </p>
+        )}
         <div className="mt-16">
           <DashboardPreview />
         </div>
