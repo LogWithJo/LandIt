@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Copy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Copy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Alert, AlertDescription } from '@/shared/ui/alert';
 import { Button } from '@/shared/ui/button';
@@ -59,21 +59,55 @@ export function LogCvPage() {
   };
   if (success) return <SuccessMsg title={t('logCv.success')} />;
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center gap-6 px-4 py-12">
+    <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center gap-5 px-4 py-6 md:py-8">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold">{t('logCv.title')}</h1>
         <p className="text-muted-foreground">{t('logCv.description')}</p>
       </div>
-      <section className="rounded-2xl border border-border/60 bg-card p-7 shadow-lg md:p-10">
-        <div className="mb-6 flex items-center justify-between text-sm text-muted-foreground">
-          <span>{t('logCv.step', { current: step, total: 3 })}</span>
-          <span>
-            {step === 1
-              ? t('logCv.rawStep')
-              : step === 2
-                ? t('logCv.aiStep')
-                : t('logCv.confirmStep')}
+      <section className="rounded-2xl border border-border/60 bg-card p-6 shadow-lg md:p-8">
+        <div className="mb-5 flex items-center justify-between gap-3 text-sm">
+          <span className="sr-only">
+            {t('logCv.step', { current: step, total: 3 })}
           </span>
+          <ol
+            className="flex w-full items-center gap-2 text-xs text-muted-foreground md:text-sm"
+            aria-label={t('logCv.step', { current: step, total: 3 })}
+          >
+            {[
+              t('logCv.rawStep'),
+              t('logCv.aiStep'),
+              t('logCv.confirmStep'),
+            ].map((label, index) => {
+              const itemStep = index + 1;
+              return (
+                <li
+                  key={label}
+                  className="flex min-w-0 flex-1 items-center gap-2"
+                >
+                  <span
+                    className={`flex size-7 shrink-0 items-center justify-center rounded-full border ${itemStep <= step ? 'border-primary bg-primary text-primary-foreground' : 'border-border/60 bg-muted text-muted-foreground'}`}
+                  >
+                    {itemStep}
+                  </span>
+                  <span
+                    className={
+                      itemStep === step
+                        ? 'truncate font-medium text-foreground'
+                        : 'hidden truncate sm:inline'
+                    }
+                  >
+                    {label}
+                  </span>
+                  {itemStep < 3 && (
+                    <span
+                      className={`h-px flex-1 ${itemStep < step ? 'bg-primary' : 'bg-border/60'}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </div>
         {errorKey && (
           <Alert variant="destructive">
@@ -87,17 +121,23 @@ export function LogCvPage() {
               onChange={(e) => setRaw(e.target.value)}
               placeholder={t('logCv.rawPlaceholder')}
               aria-label={t('logCv.rawLabel')}
+              spellCheck={false}
               rows={12}
+              className="h-[260px] resize-none overflow-y-auto md:h-[300px]"
             />
-            <Button
-              disabled={!raw.trim()}
-              onClick={() => {
-                setErrorKey(null);
-                setStep(2);
-              }}
-            >
-              {t('logCv.continue')}
-            </Button>
+            <div className="mt-1 flex items-center justify-end border-t border-border/50 pt-4">
+              <Button
+                className="gap-2 px-6"
+                disabled={!raw.trim()}
+                onClick={() => {
+                  setErrorKey(null);
+                  setStep(2);
+                }}
+              >
+                {t('logCv.continue')}{' '}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Button>
+            </div>
           </div>
         )}
         {step === 2 && (
@@ -107,16 +147,19 @@ export function LogCvPage() {
               readOnly
               aria-label={t('logCv.promptLabel')}
               rows={14}
+              className="h-[260px] resize-none overflow-y-auto md:h-[300px]"
             />
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2">
               <FeedbackButton
                 label={t('logCv.copyPrompt')}
                 doneLabel={t('logCv.copiedPrompt')}
                 icon={<Copy aria-hidden="true" />}
                 onAction={() => navigator.clipboard.writeText(promptText)}
+                className="h-9"
               />
               <Button
                 nativeButton={false}
+                className="h-9"
                 render={
                   <a
                     href={`https://chatgpt.com/?q=${encodeURIComponent(promptText)}`}
@@ -125,11 +168,13 @@ export function LogCvPage() {
                   />
                 }
               >
-                {t('logCv.openChatgpt')}
+                {t('logCv.openChatgpt')}{' '}
+                <ArrowRight aria-hidden="true" className="size-4" />
               </Button>
               <Button
                 nativeButton={false}
                 variant="outline"
+                className="h-9"
                 render={
                   <a
                     href={`https://claude.ai/new?q=${encodeURIComponent(promptText)}`}
@@ -141,10 +186,20 @@ export function LogCvPage() {
                 {t('logCv.openClaude')}
               </Button>
             </div>
-            <Button variant="ghost" onClick={() => setStep(1)}>
-              {t('logCv.back')}
-            </Button>
-            <Button onClick={() => setStep(3)}>{t('logCv.continue')}</Button>
+            <div className="mt-1 flex items-center justify-between border-t border-border/50 pt-4">
+              <Button
+                variant="outline"
+                className="gap-2"
+                onClick={() => setStep(1)}
+              >
+                <ArrowLeft aria-hidden="true" className="size-4" />{' '}
+                {t('logCv.back')}
+              </Button>
+              <Button className="gap-2 px-6" onClick={() => setStep(3)}>
+                {t('logCv.continue')}{' '}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Button>
+            </div>
           </div>
         )}
         {step === 3 && (
@@ -157,10 +212,11 @@ export function LogCvPage() {
               }}
               placeholder={t('logCv.jsonPlaceholder')}
               aria-label={t('logCv.jsonLabel')}
+              spellCheck={false}
               rows={14}
-              className="font-mono text-xs"
+              className="h-[260px] resize-none overflow-y-auto font-mono text-sm leading-relaxed md:h-[300px]"
             />
-            <div className="flex justify-between gap-3">
+            <div className="mt-1 flex items-center justify-between border-t border-border/50 pt-4">
               <Button variant="ghost" onClick={() => setStep(2)}>
                 {t('logCv.back')}
               </Button>
