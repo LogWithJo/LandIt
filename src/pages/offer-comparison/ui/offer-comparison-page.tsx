@@ -337,7 +337,7 @@ function PodiumPlaceholder({
   const place = rank === 1 ? '1st' : rank === 2 ? '2nd' : '3rd';
   return (
     <Card
-      className={`${compact ? 'order-3 col-span-2 min-h-[72px] py-3 md:min-h-[190px] md:py-0' : rank === 1 ? 'order-1 col-span-2 md:order-2 md:col-span-1 md:min-h-[260px]' : rank === 2 ? 'order-2 md:order-1 md:min-h-[220px]' : 'order-3 min-h-[110px] md:min-h-[190px]'} flex flex-col items-center justify-center rounded-xl border-dashed border-border/50 bg-transparent px-3 text-center text-muted-foreground/60 md:px-0`}
+      className={`${compact ? 'order-3 col-span-2 min-h-[72px] py-3 md:col-span-1 md:min-h-[190px] md:py-0' : rank === 1 ? 'order-1 col-span-2 md:order-2 md:col-span-1 md:min-h-[260px]' : rank === 2 ? 'order-2 md:order-1 md:col-span-1 md:min-h-[220px]' : 'order-3 min-h-[110px] md:col-span-1 md:min-h-[190px]'} flex flex-col items-center justify-center rounded-xl border-dashed border-border/50 bg-transparent px-3 text-center text-muted-foreground/60 md:px-0`}
     >
       <p className="font-semibold">{place} Place</p>
       <p className="mt-1 text-sm">Add more offers to compare</p>
