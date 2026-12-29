@@ -168,7 +168,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const pathname = useLocation({ select: (location) => location.pathname });
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <SidebarProvider defaultOpen={false}>
         <AppSidebar />
         <SidebarInset>
           <header className="flex h-14 items-center justify-between border-b px-4 md:hidden">
