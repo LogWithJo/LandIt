@@ -1,15 +1,18 @@
+import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/shared/ui/page-header';
 import Filters from './filters';
 import Table from './table';
 import { JobsPagination } from './jobs-pagination';
 
 function JobsPage() {
+  const { t } = useTranslation();
+
   return (
     <>
       <div className="min-w-0 space-y-4 px-0 py-0 md:px-2 lg:px-4">
         <PageHeader
-          title="Jobs"
-          description="Manage and track your saved job applications."
+          title={t('nav.jobs')}
+          description={t('jobs.pageDescription')}
           showNewJob={true}
           showSidebarTrigger={true}
           className="hidden md:flex"

@@ -149,6 +149,10 @@ function Table() {
   const isAppliedTab = stage === 'applied';
   const isClosedTab = search.view === 'closed';
 
+  if (data.length === 0) {
+    return <NoJobs />;
+  }
+
   if (stage === 'interview') {
     return (
       <>
@@ -165,10 +169,6 @@ function Table() {
       month: 'short',
       day: 'numeric',
     }).format(new Date(date));
-
-  if (data.length === 0) {
-    return <NoJobs />;
-  }
 
   return (
     <TooltipProvider>

@@ -81,15 +81,15 @@ function AppSidebar() {
       className="border-sidebar-border/60 bg-sidebar"
     >
       <div className="flex h-16 items-center gap-3 border-b border-sidebar-border/60 px-4 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:px-0">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground shadow-sm group-data-[collapsible=icon]:size-8">
-          {user?.name.charAt(0).toUpperCase() ?? 'U'}
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground group-data-[collapsible=icon]:size-8">
+          <Briefcase aria-hidden="true" className="size-4" />
         </div>
         <div className="min-w-0 group-data-[collapsible=icon]:hidden">
           <p className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
-            {user?.name ?? APP_NAME}
+            {APP_NAME}
           </p>
           <p className="truncate text-xs text-sidebar-foreground/60">
-            Workspace
+            {t('nav.jobTracker')}
           </p>
         </div>
       </div>
@@ -99,7 +99,7 @@ function AppSidebar() {
             {navItems.map((item) => (
               <SidebarMenuItem key={item.to}>
                 <SidebarMenuButton
-                  className="h-10 gap-3 px-3 text-sm font-medium group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-0!"
+                  className="h-10 gap-3 border-0 px-3 text-sm font-medium data-active:bg-accent data-active:text-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-0!"
                   isActive={pathname === item.to}
                   render={
                     <Link to={item.to} onClick={() => setOpenMobile(false)} />
@@ -140,7 +140,7 @@ function AppSidebar() {
           >
             <Avatar className="size-8 shrink-0">
               <AvatarImage src={user?.avatarUrl} alt={user?.name ?? ''} />
-              <AvatarFallback className="bg-sidebar-accent text-sidebar-accent-foreground">
+              <AvatarFallback className="border border-border bg-secondary text-secondary-foreground">
                 <UserRound aria-hidden="true" className="size-4" />
               </AvatarFallback>
             </Avatar>

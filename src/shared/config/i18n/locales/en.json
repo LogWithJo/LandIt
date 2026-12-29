@@ -9,6 +9,7 @@
     "cv": "CV",
     "offerComparison": "Offer comparison",
     "workspace": "Workspace",
+    "jobTracker": "Job Tracker",
     "english": "English"
   },
   "auth": {
@@ -57,10 +58,21 @@
       "interview": "Interviews",
       "offer": "Offers"
     },
+    "kpiLabels": {
+      "saved": "Ready to apply",
+      "applied": "Awaiting reply",
+      "interview": "On the calendar",
+      "offer": "Decision ready"
+    },
     "activity": {
       "title": "Application activity",
-      "description": "Your application rhythm over the last 12 weeks.",
+      "descriptionThirtyDays": "Your application rhythm over the last 30 days.",
+      "descriptionTwelveWeeks": "Your application rhythm over the last 12 weeks.",
+      "descriptionDays": "Your application rhythm over the last {{count}} days.",
       "period": "Last 12 weeks",
+      "periodThirtyDays": "Last 30 days",
+      "periodTwelveWeeks": "Last 12 weeks",
+      "periodDays": "Last {{count}} days",
       "older": "12 weeks ago",
       "today": "Today",
       "lowData": "{{count}} application this week — keep the momentum going"
@@ -79,12 +91,16 @@
     },
     "interviews": {
       "title": "Upcoming interviews",
+      "emptyTitle": "No interviews scheduled",
       "empty": "No upcoming interviews yet.",
-      "open": "Open interview"
+      "open": "Open interview",
+      "schedule": "Schedule interview"
     },
     "bestOffers": {
       "title": "Best offers",
-      "empty": "No offers to compare yet."
+      "emptyTitle": "No offers to compare",
+      "empty": "Add an offer to start comparing.",
+      "addOffer": "Add offer"
     }
   },
   "offerComparison": {
@@ -105,6 +121,10 @@
       "workMode": "Work mode",
       "sortSalary": "Sort by salary"
     }
+  },
+  "cvPage": {
+    "updatedAt": "Updated at {{date}}",
+    "edit": "Edit CV"
   },
   "logCv": {
     "title": "Complete your CV",
@@ -171,6 +191,7 @@
   },
   "interviews": {
     "title": "Interviews",
+    "description": "Manage your schedule and upcoming conversations.",
     "filters": {
       "all": "All",
       "finished": "Finished",
@@ -211,6 +232,11 @@
     "success": "Interview updated successfully"
   },
   "newJob": {
+    "backToJobs": "Back to Jobs",
+    "progressLabel": "New job progress",
+    "captureStepLabel": "Capture",
+    "aiParseStepLabel": "AI Parse",
+    "parseStepLabel": "Parse",
     "captureTitle": "Capture a job",
     "captureDescription": "Paste the LinkedIn page text, then add its URL.",
     "linkedinPageText": "LinkedIn page text",
@@ -264,6 +290,7 @@
     "saveSuccess": "Job saved successfully"
   },
   "jobs": {
+    "pageDescription": "Manage and track your saved job applications.",
     "deleteSuccess": "Job removed from saved jobs.",
     "deleteConfirm": {
       "title": "Delete saved job?",

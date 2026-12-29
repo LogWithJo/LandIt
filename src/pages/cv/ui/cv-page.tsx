@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { getSession } from '@/shared/api/auth';
@@ -476,6 +477,7 @@ function CvContentDisplay({
 }
 
 export function CvPage() {
+  const { t, i18n } = useTranslation();
   const [userId, setUserId] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>();
   useEffect(() => {
@@ -500,16 +502,17 @@ export function CvPage() {
         <header className="sticky top-0 z-10 -mx-4 mb-6 hidden items-center justify-between gap-4 border-b border-border/60 bg-background/80 px-4 py-3 backdrop-blur-md md:flex md:-mx-6 md:px-6 lg:-mx-8 lg:px-8">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-              CV
+              {t('nav.cv')}
             </h1>
             {query.data?.updated_at && (
               <p className="text-xs tabular-nums text-muted-foreground">
-                Updated{' '}
-                {new Intl.DateTimeFormat(undefined, {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                }).format(new Date(query.data.updated_at))}
+                {t('cvPage.updatedAt', {
+                  date: new Intl.DateTimeFormat(i18n.language, {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  }).format(new Date(query.data.updated_at)),
+                })}
               </p>
             )}
           </div>
@@ -518,7 +521,7 @@ export function CvPage() {
             className="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm"
             render={<Link to="/edit-cv" />}
           >
-            Edit CV
+            {t('cvPage.edit')}
           </Button>
         </header>
         {content && Object.keys(content).length ? (
@@ -534,7 +537,7 @@ export function CvPage() {
                 variant="outline"
                 render={<Link to="/edit-cv" />}
               >
-                Edit CV
+                {t('cvPage.edit')}
               </Button>
             </EmptyContent>
           </Empty>

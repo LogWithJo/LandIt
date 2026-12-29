@@ -9,6 +9,7 @@
     "cv": "السيرة الذاتية",
     "offerComparison": "مقارنة العروض",
     "workspace": "مساحة العمل",
+    "jobTracker": "متتبع الوظائف",
     "english": "الإنجليزية"
   },
   "auth": {
@@ -57,10 +58,21 @@
       "interview": "مقابلات",
       "offer": "عروض"
     },
+    "kpiLabels": {
+      "saved": "جاهزة للتقديم",
+      "applied": "بانتظار الرد",
+      "interview": "في التقويم",
+      "offer": "جاهزة للقرار"
+    },
     "activity": {
       "title": "نشاط التقديمات",
-      "description": "وتيرة تقديماتك خلال آخر 12 أسبوعاً.",
+      "descriptionThirtyDays": "وتيرة تقديماتك خلال آخر 30 يوماً.",
+      "descriptionTwelveWeeks": "وتيرة تقديماتك خلال آخر 12 أسبوعاً.",
+      "descriptionDays": "وتيرة تقديماتك خلال آخر {{count}} يوماً.",
       "period": "آخر 12 أسبوعاً",
+      "periodThirtyDays": "آخر 30 يوماً",
+      "periodTwelveWeeks": "آخر 12 أسبوعاً",
+      "periodDays": "آخر {{count}} يوماً",
       "older": "منذ 12 أسبوعاً",
       "today": "اليوم",
       "lowData": "{{count}} تقديم هذا الأسبوع — واصل التقدم"
@@ -79,12 +91,16 @@
     },
     "interviews": {
       "title": "المقابلات القادمة",
+      "emptyTitle": "لا توجد مقابلات مجدولة",
       "empty": "لا توجد مقابلات قادمة بعد.",
-      "open": "فتح المقابلة"
+      "open": "فتح المقابلة",
+      "schedule": "جدولة مقابلة"
     },
     "bestOffers": {
       "title": "أفضل العروض",
-      "empty": "لا توجد عروض للمقارنة بعد."
+      "emptyTitle": "لا توجد عروض للمقارنة",
+      "empty": "أضف عرضاً لبدء المقارنة.",
+      "addOffer": "إضافة عرض"
     }
   },
   "offerComparison": {
@@ -105,6 +121,10 @@
       "workMode": "نمط العمل",
       "sortSalary": "الترتيب حسب الراتب"
     }
+  },
+  "cvPage": {
+    "updatedAt": "آخر تحديث في {{date}}",
+    "edit": "تعديل السيرة الذاتية"
   },
   "logCv": {
     "title": "أكمل سيرتك الذاتية",
@@ -171,6 +191,7 @@
   },
   "interviews": {
     "title": "المقابلات",
+    "description": "أدر جدولك ومحادثاتك القادمة.",
     "filters": {
       "all": "الكل",
       "finished": "المنتهية",
@@ -211,6 +232,11 @@
     "success": "تم تحديث المقابلة بنجاح"
   },
   "newJob": {
+    "backToJobs": "العودة إلى الوظائف",
+    "progressLabel": "تقدم إضافة وظيفة",
+    "captureStepLabel": "التقاط",
+    "aiParseStepLabel": "تحليل بالذكاء الاصطناعي",
+    "parseStepLabel": "تحليل",
     "captureTitle": "التقاط وظيفة",
     "captureDescription": "الصق نص صفحة لينكدإن، ثم أضف رابطها.",
     "linkedinPageText": "نص صفحة لينكدإن",
@@ -265,6 +291,7 @@
     "saveSuccess": "تم حفظ الوظيفة بنجاح"
   },
   "jobs": {
+    "pageDescription": "أدر طلبات التوظيف المحفوظة وتابعها.",
     "deleteSuccess": "تمت إزالة الوظيفة من الوظائف المحفوظة.",
     "deleteConfirm": {
       "title": "حذف الوظيفة المحفوظة؟",

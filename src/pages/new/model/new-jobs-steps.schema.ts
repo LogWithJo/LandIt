@@ -1,9 +1,21 @@
 import { AiParsedJob } from '@/entities/jobs/model/jobs.schema';
 
 export const NEW_JOB_STEPS = [
-  { id: 1, label: 'Capture' },
-  { id: 2, label: 'AI Parse' },
-  { id: 3, label: 'Confirm' },
+  {
+    id: 1,
+    labelKey: 'captureStepLabel',
+    compactLabelKey: 'captureStepLabel',
+  },
+  {
+    id: 2,
+    labelKey: 'aiParseStepLabel',
+    compactLabelKey: 'parseStepLabel',
+  },
+  {
+    id: 3,
+    labelKey: 'confirmStepLabel',
+    compactLabelKey: 'confirmStepLabel',
+  },
 ] as const;
 
 export type NewJobStep = (typeof NEW_JOB_STEPS)[number]['id'];

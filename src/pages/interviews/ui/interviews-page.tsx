@@ -124,7 +124,7 @@ export default function InterviewsPage() {
               {t('interviews.title')}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Manage your schedule and upcoming conversations
+              {t('interviews.description')}
             </p>
           </div>
           <div className="flex max-w-full items-center gap-1 overflow-x-auto bg-transparent border-0 p-0 shadow-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-0">

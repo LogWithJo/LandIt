@@ -1,10 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from 'cn';
 import { Button } from '@/shared/ui/button';
 import { NEW_JOB_STEPS, type NewJobStep } from '../model/new-jobs-steps.schema';
 
 function NewJobPageHeader({ pageStep }: { pageStep: NewJobStep }) {
+  const { t } = useTranslation();
+
   return (
     <header className="sticky top-0 z-10 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex min-h-14 flex-col items-stretch gap-2 px-4 pt-3 pb-2 md:max-w-5xl md:flex-row md:items-center md:justify-between md:gap-4 md:px-4 md:py-0">
@@ -13,14 +16,14 @@ function NewJobPageHeader({ pageStep }: { pageStep: NewJobStep }) {
           variant="ghost"
           render={<Link to="/jobs" />}
           className="min-h-11 justify-start px-2"
-          aria-label="Back to Jobs"
+          aria-label={t('newJob.backToJobs')}
         >
           <ArrowLeft data-icon="inline-start" aria-hidden="true" />
-          Back to Jobs
+          {t('newJob.backToJobs')}
         </Button>
 
         <nav
-          aria-label="New job progress"
+          aria-label={t('newJob.progressLabel')}
           className="w-full overflow-hidden md:w-auto md:overflow-visible"
         >
           <div className="flex w-full items-center justify-between gap-2">
@@ -67,13 +70,11 @@ function NewJobPageHeader({ pageStep }: { pageStep: NewJobStep }) {
                       )}
                     >
                       <span className="md:hidden">
-                        {item.id === 1
-                          ? 'Capture'
-                          : item.id === 2
-                            ? 'Parse'
-                            : 'Confirm'}
+                        {t(`newJob.${item.compactLabelKey}`)}
                       </span>
-                      <span className="hidden md:inline">{item.label}</span>
+                      <span className="hidden md:inline">
+                        {t(`newJob.${item.labelKey}`)}
+                      </span>
                     </span>
                   </button>
                   {index < NEW_JOB_STEPS.length - 1 && (
