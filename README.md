@@ -30,6 +30,7 @@ Landit is a React single-page application for organizing a job search. It lets a
 Landit provides a single workspace for a candidate's job-search pipeline:
 
 - Save and manage job opportunities.
+- Search jobs across stages and see matching counts for each stage.
 - Move applications through saved, applied, interview, and offer stages.
 - Log interviews and offers against a job.
 - Compare offers and compensation details.
@@ -144,6 +145,8 @@ The source follows Feature-Sliced Design: routes compose pages, pages compose fe
 
 TanStack Query owns server state and caches Supabase-backed jobs, profiles, CVs, interviews, and offers. The shared query client uses a 30-second stale time, refetches on window focus, and retries only normalized retryable failures up to two times. Mutations invalidate or update related query data through feature and entity query modules.
 
+The jobs route stores its search term in the `q` search parameter. Non-empty searches filter `search_all_fields` in Supabase across all stages and closed jobs, fetch matches in batches, then filter the selected stage or Closed view, calculate badge counts, and paginate on the client. Without a search term, the jobs query keeps its server-side stage filtering and pagination.
+
 TanStack Form manages complex form state, while Zod schemas validate form input and route search parameters. React local state is used for short-lived UI state; persistent domain data belongs in Supabase and is accessed through the API/query modules rather than directly from page components.
 
 ## Routing
@@ -156,7 +159,7 @@ TanStack Router generates `src/app/routeTree.gen.ts` from `src/app/routes`. The 
 | `/login`                     | Authentication      | Public; signed-in users redirect to the requested destination or dashboard |
 | `/log-cv`                    | Initial CV capture  | Authenticated users without a completed CV                                 |
 | `/dashboard`                 | Job-search overview | Authenticated users with a completed CV                                    |
-| `/jobs`                      | Job list            | Authenticated users                                                        |
+| `/jobs`                      | Job list and search | Authenticated users                                                        |
 | `/jobs/new`                  | Add a job           | Authenticated users                                                        |
 | `/jobs/:jobId`               | Job details         | Authenticated users                                                        |
 | `/jobs/:jobId/apply`         | Apply workflow      | Authenticated users; saved jobs only                                       |
@@ -167,11 +170,15 @@ TanStack Router generates `src/app/routeTree.gen.ts` from `src/app/routes`. The 
 | `/cv` and `/edit-cv`         | View or edit CV     | Authenticated users                                                        |
 | `/settings`                  | User settings       | Authenticated users                                                        |
 
+The jobs route validates `stage` (default `saved`), optional `view=closed`, optional `q`, and pagination through `offset` (default `0`) and `limit` (default `10`). For example, `/jobs?stage=applied&q=frontend` searches all matching jobs while showing the Applied stage.
+
 The authenticated route guard redirects unauthenticated users to login and sends users without a completed CV to `/log-cv`. Route loaders use the query client to fetch job data before rendering detail workflows.
 
 ## Styling & Design System
 
 Tailwind CSS 4 is integrated through Vite. Shared design tokens, typography, dark-mode values, and global styles are defined in `src/index.css`. The project uses Geist, Inter, Cairo, and JetBrains Mono font packages. Reusable controls are kept in `src/shared/ui`, with shadcn configuration in `components.json`.
+
+Jobs search uses the shared primary and muted color tokens to distinguish stages with matches from stages with none, while keeping the active tab style and shared control radius.
 
 Translations are provided for English (`en`) and Arabic (`ar`). Changing language updates the document language and direction and persists the selection in local storage.
 
@@ -187,7 +194,7 @@ No CI workflow is included in the repository; run the local lint, typecheck, and
 
 ## Performance & Accessibility
 
-The app uses route-aware loading through TanStack Router and cached server state through TanStack Query. Forms and interactive controls use shared labeled UI components, validation feedback, keyboard-accessible primitives, and visible focus styles. Both LTR and RTL layouts are supported. Keep new components within the shared design system and preserve the existing translation and accessibility patterns.
+The app uses route-aware loading through TanStack Router and cached server state through TanStack Query. Forms and interactive controls use shared labeled UI components, validation feedback, keyboard-accessible primitives, and visible focus styles. Jobs search is debounced by 400 ms, supports the `⌘K`/`Ctrl+K` focus shortcut and Escape-to-clear, and keeps the page header and pagination visible while results load. Both LTR and RTL layouts are supported. Keep new components within the shared design system and preserve the existing translation and accessibility patterns.
 
 ## Browser Support
 
