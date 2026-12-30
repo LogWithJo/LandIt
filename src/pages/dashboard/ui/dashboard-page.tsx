@@ -29,7 +29,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/shared/ui/empty';
-import { ErrorState, PendingState } from '@/shared/ui/route-states';
+import { ErrorState } from '@/shared/ui/route-states';
+import { DashboardSkeleton } from './dashboard-skeleton';
 
 const stages: Stage[] = ['saved', 'applied', 'interview', 'offer'];
 const surface =
@@ -58,7 +59,7 @@ export default function DashboardPage() {
     jobs.isPending ||
     activity.isPending
   )
-    return <PendingState />;
+    return <DashboardSkeleton />;
   if (counts.isError || offers.isError || jobs.isError || activity.isError)
     return <ErrorState />;
   const countFor = (stage: Stage) =>

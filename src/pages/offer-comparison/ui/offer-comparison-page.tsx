@@ -13,7 +13,8 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from '@/shared/ui/empty';
-import { ErrorState, PendingState } from '@/shared/ui/route-states';
+import { ErrorState } from '@/shared/ui/route-states';
+import { OfferComparisonSkeleton } from './offer-comparison-skeleton';
 
 type SortDirection = 'asc' | 'desc';
 type WorkModeFilter = 'all' | 'remote' | 'hybrid' | 'onsite';
@@ -38,7 +39,7 @@ export default function OfferComparisonPage() {
   );
   const bestOffers = offers.slice(0, 3);
 
-  if (offersQuery.isPending) return <PendingState />;
+  if (offersQuery.isPending) return <OfferComparisonSkeleton />;
   if (offersQuery.isError) return <ErrorState />;
 
   return (

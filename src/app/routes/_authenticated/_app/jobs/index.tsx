@@ -11,6 +11,7 @@ import {
   defaultJobsSearch,
 } from '@/entities/jobs/model/jobs.schema';
 import { reportError } from '@/shared/lib/errors';
+import { JobsSkeleton } from '@/pages/jobs/ui/jobs-skeleton';
 
 export const Route = createFileRoute('/_authenticated/_app/jobs/')({
   validateSearch: jobsSearchSchema,
@@ -39,5 +40,6 @@ export const Route = createFileRoute('/_authenticated/_app/jobs/')({
       throw error;
     }
   },
+  pendingComponent: JobsSkeleton,
   component: JobsPage,
 });

@@ -20,7 +20,8 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from '@/shared/ui/empty';
-import { ErrorState, PendingState } from '@/shared/ui/route-states';
+import { ErrorState } from '@/shared/ui/route-states';
+import { CvPageSkeleton } from './cv-page-skeleton';
 
 const pretty = (v: string) =>
   v.replaceAll('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
@@ -494,7 +495,7 @@ export function CvPage() {
     () => parseCvContent(query.data?.cv_content ?? null),
     [query.data?.cv_content],
   );
-  if (!userId || query.isPending) return <PendingState />;
+  if (!userId || query.isPending) return <CvPageSkeleton />;
   if (query.isError) return <ErrorState />;
   return (
     <main className="min-w-0 flex-1 bg-background">

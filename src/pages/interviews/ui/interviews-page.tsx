@@ -18,8 +18,9 @@ import {
   DialogTitle,
 } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
-import { PendingState, ErrorState } from '@/shared/ui/route-states';
+import { ErrorState } from '@/shared/ui/route-states';
 import { SuccessMsg } from '@/shared/ui/success-msg';
+import { InterviewsSkeleton } from './interviews-skeleton';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -85,7 +86,7 @@ export default function InterviewsPage() {
         ),
     };
   }, [query.data?.data, now]);
-  if (query.isPending) return <PendingState />;
+  if (query.isPending) return <InterviewsSkeleton />;
   if (query.isError) return <ErrorState />;
   const visible =
     search.filter === 'all'

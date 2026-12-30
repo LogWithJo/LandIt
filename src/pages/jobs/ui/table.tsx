@@ -22,6 +22,7 @@ import { Loader2 } from 'lucide-react';
 import { ApplyButton } from '@/shared/ui/apply-button';
 import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
 import NoJobs from './no-jobs';
+import { JobsSkeleton } from './jobs-skeleton';
 import { jobsQueryOptions } from '@/entities/jobs/api/jobs.queries';
 import {
   useMarkJobNoResponse,
@@ -140,7 +141,7 @@ function AppliedJobActions({ jobId }: { jobId: number }) {
 
 function Table() {
   const search = useSearch({ from: '/_authenticated/_app/jobs/' });
-  const { data: jobs } = useQuery(jobsQueryOptions(search));
+  const { data: jobs, isPending } = useQuery(jobsQueryOptions(search));
   const data = jobs?.data ?? [];
   const { stage } = search;
   const navigate = useNavigate();
@@ -148,6 +149,10 @@ function Table() {
   const isSavedTab = stage === 'saved';
   const isAppliedTab = stage === 'applied';
   const isClosedTab = search.view === 'closed';
+
+  if (isPending) {
+    return <JobsSkeleton />;
+  }
 
   if (data.length === 0) {
     return <NoJobs />;
