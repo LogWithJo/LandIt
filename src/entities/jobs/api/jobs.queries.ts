@@ -4,9 +4,13 @@ import type { GetJobsParams } from '../model/jobs.schema';
 import { jobsKeys } from '../model/jobs.keys';
 
 export function jobsQueryOptions(params: GetJobsParams) {
+  const searchTerm = params.q?.trim() ?? '';
+
   return queryOptions({
-    queryKey: jobsKeys.list(params),
-    queryFn: () => getJobs(params),
+    queryKey: searchTerm
+      ? jobsKeys.search(searchTerm)
+      : jobsKeys.list({ ...params, q: undefined }),
+    queryFn: () => getJobs({ ...params, q: searchTerm || undefined }),
   });
 }
 

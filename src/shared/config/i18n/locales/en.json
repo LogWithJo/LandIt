@@ -390,7 +390,15 @@
     "empty": {
       "title": "No jobs yet",
       "description": "Add your first job to start tracking your applications.",
-      "addJob": "Add job"
+      "addJob": "Add job",
+      "searchTitle": "No matching jobs",
+      "searchDescription": "Try a different search or add a new job."
+    },
+    "search": {
+      "label": "Search jobs",
+      "placeholder": "Search title or company...",
+      "clear": "Clear search",
+      "shortcut": "⌘K"
     }
   },
   "apply": {

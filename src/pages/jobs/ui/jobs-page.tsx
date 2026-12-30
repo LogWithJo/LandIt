@@ -3,6 +3,7 @@ import { PageHeader } from '@/shared/ui/page-header';
 import Filters from './filters';
 import Table from './table';
 import { JobsPagination } from './jobs-pagination';
+import { JobsSearch } from './jobs-search';
 
 function JobsPage() {
   const { t } = useTranslation();
@@ -15,6 +16,7 @@ function JobsPage() {
           description={t('jobs.pageDescription')}
           showNewJob={true}
           showSidebarTrigger={true}
+          trailingContent={<JobsSearch />}
           className="hidden md:flex"
         />
         <Filters />

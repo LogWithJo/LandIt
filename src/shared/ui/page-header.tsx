@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/ui/button';
 import { SidebarTrigger } from '@/shared/ui/sidebar';
@@ -9,6 +10,7 @@ type PageHeaderProps = {
   description: string;
   showNewJob?: boolean;
   showSidebarTrigger?: boolean;
+  trailingContent?: ReactNode;
   className?: string;
 };
 
@@ -17,6 +19,7 @@ export function PageHeader({
   description,
   showNewJob = false,
   showSidebarTrigger = false,
+  trailingContent,
   className,
 }: PageHeaderProps) {
   const { t } = useTranslation();
@@ -37,15 +40,20 @@ export function PageHeader({
             {description}
           </p>
         </div>
-        {showNewJob && (
-          <Button
-            nativeButton={false}
-            className="hidden shrink-0 gap-2 md:inline-flex"
-            render={<Link to="/jobs/new" />}
-          >
-            <Plus aria-hidden="true" />
-            {t('nav.newJob')}
-          </Button>
+        {(trailingContent || showNewJob) && (
+          <div className="flex shrink-0 items-center gap-2">
+            {trailingContent}
+            {showNewJob && (
+              <Button
+                nativeButton={false}
+                className="hidden shrink-0 gap-2 md:inline-flex"
+                render={<Link to="/jobs/new" />}
+              >
+                <Plus aria-hidden="true" />
+                {t('nav.newJob')}
+              </Button>
+            )}
+          </div>
         )}
       </div>
     </header>

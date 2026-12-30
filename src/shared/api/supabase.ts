@@ -34,6 +34,7 @@ export type Database = {
           outcome:
             'pending' | 'rejected' | 'no_response' | 'accepted' | 'declined';
           offer_details: Record<string, unknown> | null;
+          search_all_fields: string;
         };
         Insert: {
           id?: number;

@@ -62,13 +62,14 @@ export const updateJobSchema = createJobSchema.partial();
 export const jobsSearchSchema = z.object({
   stage: stageSchema.default('saved'),
   view: z.enum(['closed']).optional(),
+  q: z.string().optional(),
   offset: z.coerce.number().int().min(0).default(0),
-  limit: z.coerce.number().int().min(1).max(100).default(20),
+  limit: z.coerce.number().int().min(1).max(100).default(10),
 });
 
 export const defaultJobsSearch: z.infer<typeof jobsSearchSchema> = {
   stage: 'saved',
-  limit: 20,
+  limit: 10,
   offset: 0,
 };
 

@@ -10,6 +10,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/shared/ui/table';
+import { getJobsView } from '@/pages/jobs/model/jobs-search-results';
+import { ErrorState } from '@/shared/ui/route-states';
 import {
   Tooltip,
   TooltipContent,
@@ -141,8 +143,8 @@ function AppliedJobActions({ jobId }: { jobId: number }) {
 
 function Table() {
   const search = useSearch({ from: '/_authenticated/_app/jobs/' });
-  const { data: jobs, isPending } = useQuery(jobsQueryOptions(search));
-  const data = jobs?.data ?? [];
+  const { data: jobs, isError, isPending } = useQuery(jobsQueryOptions(search));
+  const { data } = getJobsView(jobs, search);
   const { stage } = search;
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
@@ -154,8 +156,12 @@ function Table() {
     return <JobsSkeleton />;
   }
 
+  if (isError && !jobs) {
+    return <ErrorState />;
+  }
+
   if (data.length === 0) {
-    return <NoJobs />;
+    return <NoJobs hasSearch={Boolean(search.q?.trim())} />;
   }
 
   if (stage === 'interview') {

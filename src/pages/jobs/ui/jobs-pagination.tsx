@@ -8,22 +8,49 @@ import {
   PaginationPrevious,
 } from '@/shared/ui/pagination';
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { jobsQueryOptions } from '@/entities/jobs/api/jobs.queries';
+import { getJobsView } from '@/pages/jobs/model/jobs-search-results';
+import { useEffect, useState } from 'react';
 
 export function JobsPagination() {
-  const { stage, view, offset, limit } = useSearch({
+  const search = useSearch({
     from: '/_authenticated/_app/jobs/',
   });
-  const { data: jobs } = useQuery(
-    jobsQueryOptions({ stage, view, offset, limit }),
-  );
+  const { data: jobs, isPlaceholderData } = useQuery({
+    ...jobsQueryOptions(search),
+    placeholderData: keepPreviousData,
+  });
+  const [previousSearch, setPreviousSearch] = useState(search);
+  useEffect(() => {
+    if (!isPlaceholderData && jobs) {
+      setPreviousSearch({
+        q: search.q,
+        stage: search.stage,
+        view: search.view,
+        offset: search.offset,
+        limit: search.limit,
+      });
+    }
+  }, [
+    isPlaceholderData,
+    jobs,
+    search.limit,
+    search.offset,
+    search.q,
+    search.stage,
+    search.view,
+  ]);
+  const paginationSearch = isPlaceholderData ? previousSearch : search;
+  const { offset, limit } = paginationSearch;
   const navigate = useNavigate({ from: '/jobs/' });
-  const count = jobs?.count ?? 0;
+  const { count } = getJobsView(jobs, paginationSearch);
   const currentPage = Math.floor(offset / limit) + 1;
   const totalPages = Math.ceil(count / limit);
 
   const onPageChange = (page: number) => {
+    if (isPlaceholderData) return;
+
     navigate({
       search: (current) => ({
         ...current,
@@ -39,7 +66,12 @@ export function JobsPagination() {
   const isLastPage = currentPage >= totalPages;
 
   return (
-    <Pagination className="mt-4">
+    <Pagination
+      aria-busy={isPlaceholderData}
+      className={
+        isPlaceholderData ? 'pointer-events-none mt-4 opacity-50' : 'mt-4'
+      }
+    >
       <PaginationContent className="gap-1">
         <PaginationItem>
           <PaginationPrevious

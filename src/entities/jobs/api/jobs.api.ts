@@ -18,31 +18,80 @@ export function reportAndThrow(error: unknown): never {
 export async function getJobs({
   stage,
   view,
+  q,
   offset = 0,
   limit = 10,
 }: GetJobsParams): Promise<GetJobsResult> {
-  if (!supabase) {
+  const client = supabase;
+  if (!client) {
     return reportAndThrow(new Error('Supabase is not configured'));
   }
 
   const from = Math.max(0, offset);
   const to = from + Math.max(1, limit) - 1;
-  let query = supabase.from('jobs').select('*', { count: 'exact' });
+  const searchTerm = q?.trim() ?? '';
+  const isSearching = searchTerm !== '';
 
-  if (view === 'closed') {
-    query = query.in('outcome', ['no_response', 'rejected']);
+  const createQuery = () => {
+    let query = client.from('jobs').select('*', { count: 'exact' });
+
+    if (isSearching) {
+      query = query.ilike('search_all_fields', `%${searchTerm}%`);
+    } else if (view === 'closed') {
+      query = query.in('outcome', ['no_response', 'rejected']);
+    } else {
+      query = query
+        .eq('stage', stage)
+        .not('outcome', 'in', '(no_response,rejected)');
+    }
+
+    return query
+      .order('saved_at', { ascending: false })
+      .order('id', { ascending: false });
+  };
+
+  let data: unknown[] | null;
+  let count: number | null;
+  if (isSearching) {
+    const allJobs: unknown[] = [];
+    let totalCount: number | null = null;
+
+    while (totalCount === null || allJobs.length < totalCount) {
+      const {
+        data: page,
+        count: pageCount,
+        error,
+      } = await createQuery().range(allJobs.length, allJobs.length + 999);
+
+      if (error) {
+        return reportAndThrow(error);
+      }
+      if (pageCount === null) {
+        return reportAndThrow(new Error('Missing jobs search result count'));
+      }
+
+      totalCount = pageCount;
+      allJobs.push(...(page ?? []));
+      if (page?.length === 0 && allJobs.length < totalCount) {
+        return reportAndThrow(new Error('Incomplete jobs search results'));
+      }
+    }
+
+    data = allJobs;
+    count = totalCount;
   } else {
-    query = query
-      .eq('stage', stage)
-      .not('outcome', 'in', '(no_response,rejected)');
-  }
+    const {
+      data: page,
+      count: pageCount,
+      error,
+    } = await createQuery().range(from, to);
 
-  const { data, count, error } = await query
-    .order('saved_at', { ascending: false })
-    .range(from, to);
+    if (error) {
+      return reportAndThrow(error);
+    }
 
-  if (error) {
-    return reportAndThrow(error);
+    data = page;
+    count = pageCount;
   }
 
   const parsedResponse = jobsResponseSchema.safeParse({
