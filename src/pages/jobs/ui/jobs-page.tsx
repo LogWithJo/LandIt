@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/shared/ui/page-header';
 import Filters from './filters';
-import Table from './table';
+import Table from './jobs-table/table';
 import { JobsPagination } from './jobs-pagination';
-import { JobsSearch } from './jobs-search';
+import { JobsSearch } from '@/features/jobs-search/ui/jobs-search';
 
 function JobsPage() {
   const { t } = useTranslation();

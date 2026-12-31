@@ -8,12 +8,12 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { ApplyButton } from '@/shared/ui/apply-button';
 import { DeleteSavedJobButton } from '@/features/delete-job/ui/delete-saved-job-button';
-import { AppliedJobActions } from '@/features/update-job/ui/applied-job-actions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { jobQueryOptions } from '@/entities/jobs/api/jobs.queries';
 import { PendingState, ErrorState } from '@/shared/ui/route-states';
 import OfferJobPage from './offer-job-page';
+import { JobOutcomeActions } from '@/features/update-job/ui/job-outcome-actions';
 
 function JobPage() {
   const { jobId } = useParams({ from: '/_authenticated/jobs/$jobId' });
@@ -71,7 +71,9 @@ function JobPage() {
               <ApplyButton jobId={job.id} jobUrl={job.url} size="lg" />
             )}
 
-            {isApplied && <AppliedJobActions jobId={job.id} />}
+            {isApplied && (
+              <JobOutcomeActions variant="buttons" jobId={job.id} />
+            )}
 
             <Button
               nativeButton={false}

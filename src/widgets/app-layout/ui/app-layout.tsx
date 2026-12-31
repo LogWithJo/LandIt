@@ -31,6 +31,7 @@ import {
   useSidebar,
 } from '@/shared/ui/sidebar';
 import { TooltipProvider } from '@/shared/ui/tooltip';
+import { JobsMobileSearch } from '@/features/jobs-search/ui/jobs-search';
 
 function AppSidebar() {
   const APP_NAME = 'LandIt';
@@ -197,24 +198,27 @@ export function AppLayout({ children }: { children: ReactNode }) {
                     : 'LandIt'}
               </span>
             )}
-            {pathname.startsWith('/cv') ? (
-              <Button
-                nativeButton={false}
-                render={<Link to="/edit-cv" />}
-                className="h-9 px-2.5 text-xs"
-              >
-                Edit CV
-              </Button>
-            ) : (
-              <Button
-                nativeButton={false}
-                render={<Link to="/jobs/new" />}
-                className="h-9 gap-1.5 px-2.5"
-              >
-                <Plus aria-hidden="true" className="size-4" />
-                <span className="text-xs">{t('dashboard.addJob')}</span>
-              </Button>
-            )}
+            <div className="flex items-center gap-2">
+              {pathname.startsWith('/jobs') && <JobsMobileSearch />}
+              {pathname.startsWith('/cv') ? (
+                <Button
+                  nativeButton={false}
+                  render={<Link to="/edit-cv" />}
+                  className="h-9 px-2.5 text-xs"
+                >
+                  Edit CV
+                </Button>
+              ) : (
+                <Button
+                  nativeButton={false}
+                  render={<Link to="/jobs/new" />}
+                  className="h-9 gap-1.5 px-2.5"
+                >
+                  <Plus aria-hidden="true" className="size-4" />
+                  <span className="text-xs">{t('dashboard.addJob')}</span>
+                </Button>
+              )}
+            </div>
           </header>
           <main className="min-w-0 overflow-x-hidden p-4">{children}</main>
         </SidebarInset>
