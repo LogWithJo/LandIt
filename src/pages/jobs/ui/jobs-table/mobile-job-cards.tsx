@@ -72,7 +72,7 @@ export function MobileJobCards({
               <JobOutcomeActions jobId={Number(job.id)} variant="menu" />
             )}
 
-            {(stage === 'offer' || isClosedTab) && (
+            {stage === 'offer' && (
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={
@@ -90,11 +90,6 @@ export function MobileJobCards({
                   {stage === 'offer' && (
                     <DropdownMenuItem>
                       {t('jobs.offer.decline')}
-                    </DropdownMenuItem>
-                  )}
-                  {isClosedTab && (
-                    <DropdownMenuItem>
-                      {t('jobs.table.delete')}
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
