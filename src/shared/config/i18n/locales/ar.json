@@ -3,6 +3,7 @@
     "home": "الرئيسية",
     "settings": "الإعدادات",
     "dashboard": "لوحة التحكم",
+    "tasks": "المهام اليومية",
     "jobs": "الوظائف",
     "newJob": "وظيفة جديدة",
     "interviews": "المقابلات",
@@ -42,6 +43,20 @@
       "pending": "قيد التحميل",
       "error": "خطأ",
       "notFound": "غير موجودة"
+    }
+  },
+  "tasks": {
+    "eyebrow": "التقدم اليومي",
+    "title": "المهام اليومية",
+    "description": "حافظ على تقدم بحثك عن عمل من خلال خمس خطوات مركزة لليوم.",
+    "today": "قائمة اليوم",
+    "toggleError": "تعذر تحديث المهمة. تمت استعادتها.",
+    "items": {
+      "jobApplications": "التقديم على وظائف",
+      "linkedinConnection": "إضافة اتصال على LinkedIn",
+      "linkedinPost": "منشور جديد على LinkedIn",
+      "linkedinComments": "تعليقات LinkedIn",
+      "interviewPreps": "الاستعداد للمقابلات"
     }
   },
   "dashboard": {

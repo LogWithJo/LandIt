@@ -56,9 +56,59 @@ export type Database = {
         Update: Partial<Database['public']['Tables']['jobs']['Insert']>;
         Relationships: [];
       };
+      daily_task_completions: {
+        Row: {
+          user_id: string;
+          task_date: string;
+          task_key:
+            | 'job_applications'
+            | 'linkedin_connection'
+            | 'linkedin_post'
+            | 'linkedin_comments'
+            | 'interview_preps';
+          completed: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          user_id?: string;
+          task_date: string;
+          task_key:
+            | 'job_applications'
+            | 'linkedin_connection'
+            | 'linkedin_post'
+            | 'linkedin_comments'
+            | 'interview_preps';
+          completed?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<
+          Database['public']['Tables']['daily_task_completions']['Insert']
+        >;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      prepare_my_daily_tasks: {
+        Args: { p_timezone: string };
+        Returns: Database['public']['Tables']['daily_task_completions']['Row'][];
+      };
+      toggle_my_daily_task: {
+        Args: {
+          p_completed: boolean;
+          p_task_key:
+            | 'job_applications'
+            | 'linkedin_connection'
+            | 'linkedin_post'
+            | 'linkedin_comments'
+            | 'interview_preps';
+          p_timezone: string;
+        };
+        Returns: Database['public']['Tables']['daily_task_completions']['Row'];
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };

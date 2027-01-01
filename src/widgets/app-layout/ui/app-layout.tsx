@@ -8,6 +8,7 @@ import {
   FileText,
   Home,
   LogOut,
+  ListChecks,
   Plus,
   Settings,
   UserRound,
@@ -68,6 +69,7 @@ function AppSidebar() {
   }, []);
   const icons = {
     '/dashboard': Home,
+    '/tasks': ListChecks,
     '/settings': Settings,
     '/jobs': Briefcase,
     '/interviews': CalendarDays,
@@ -182,11 +184,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
             pathname.startsWith('/settings') ? (
               <div className="min-w-0 text-center">
                 <p className="text-sm font-semibold tracking-tight">
-                  {pathname.startsWith('/cv')
-                    ? 'CV'
-                    : pathname.startsWith('/offer-comp')
-                      ? 'Offer comparison'
-                      : 'Settings'}
+                  {pathname.startsWith('/tasks')
+                    ? t('nav.tasks')
+                    : pathname.startsWith('/cv')
+                      ? 'CV'
+                      : pathname.startsWith('/offer-comp')
+                        ? 'Offer comparison'
+                        : 'Settings'}
                 </p>
               </div>
             ) : (
@@ -195,7 +199,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   ? t('nav.jobs')
                   : pathname.startsWith('/interviews')
                     ? t('nav.interviews')
-                    : 'LandIt'}
+                    : pathname.startsWith('/tasks')
+                      ? t('nav.tasks')
+                      : 'LandIt'}
               </span>
             )}
             <div className="flex items-center gap-2">

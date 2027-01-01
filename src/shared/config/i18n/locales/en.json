@@ -3,6 +3,7 @@
     "home": "Home",
     "settings": "Settings",
     "dashboard": "Dashboard",
+    "tasks": "Daily tasks",
     "jobs": "Jobs",
     "newJob": "New Job",
     "interviews": "Interviews",
@@ -42,6 +43,20 @@
       "pending": "Pending",
       "error": "Error",
       "notFound": "Not found"
+    }
+  },
+  "tasks": {
+    "eyebrow": "Daily progress",
+    "title": "Daily tasks",
+    "description": "Keep your job search moving with five focused actions for today.",
+    "today": "Today’s checklist",
+    "toggleError": "Unable to update this task. It has been restored.",
+    "items": {
+      "jobApplications": "Job applications",
+      "linkedinConnection": "LinkedIn connection",
+      "linkedinPost": "New LinkedIn post",
+      "linkedinComments": "LinkedIn comments",
+      "interviewPreps": "Interview preparation"
     }
   },
   "dashboard": {

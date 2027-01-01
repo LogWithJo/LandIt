@@ -20,6 +20,7 @@ import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppInterviewsRouteImport } from './routes/_authenticated/_app/interviews'
 import { Route as AuthenticatedAppOfferCompRouteImport } from './routes/_authenticated/_app/offer-comp'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
+import { Route as AuthenticatedAppTasksRouteImport } from './routes/_authenticated/_app/tasks'
 import { Route as AuthenticatedJobsJobIdRouteImport } from './routes/_authenticated/jobs/$jobId'
 import { Route as AuthenticatedJobsNewRouteImport } from './routes/_authenticated/jobs/new'
 import { Route as AuthenticatedAppJobsIndexRouteImport } from './routes/_authenticated/_app/jobs/index'
@@ -85,6 +86,11 @@ const AuthenticatedAppSettingsRoute =
     path: '/settings',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppTasksRoute = AuthenticatedAppTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedJobsJobIdRoute = AuthenticatedJobsJobIdRouteImport.update({
   id: '/jobs/$jobId',
   path: '/jobs/$jobId',
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/interviews': typeof AuthenticatedAppInterviewsRoute
   '/offer-comp': typeof AuthenticatedAppOfferCompRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
+  '/tasks': typeof AuthenticatedAppTasksRoute
   '/jobs/$jobId': typeof AuthenticatedJobsJobIdRouteWithChildren
   '/jobs/new': typeof AuthenticatedJobsNewRoute
   '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/interviews': typeof AuthenticatedAppInterviewsRoute
   '/offer-comp': typeof AuthenticatedAppOfferCompRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
+  '/tasks': typeof AuthenticatedAppTasksRoute
   '/jobs/new': typeof AuthenticatedJobsNewRoute
   '/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
   '/jobs/$jobId/log-interview': typeof AuthenticatedJobsJobIdLogInterviewRoute
@@ -174,6 +182,7 @@ export interface FileRoutesById {
   '/_authenticated/_app/interviews': typeof AuthenticatedAppInterviewsRoute
   '/_authenticated/_app/offer-comp': typeof AuthenticatedAppOfferCompRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
+  '/_authenticated/_app/tasks': typeof AuthenticatedAppTasksRoute
   '/_authenticated/jobs/$jobId': typeof AuthenticatedJobsJobIdRouteWithChildren
   '/_authenticated/jobs/new': typeof AuthenticatedJobsNewRoute
   '/_authenticated/jobs/$jobId/apply': typeof AuthenticatedJobsJobIdApplyRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
     | '/interviews'
     | '/offer-comp'
     | '/settings'
+    | '/tasks'
     | '/jobs/$jobId'
     | '/jobs/new'
     | '/jobs/$jobId/apply'
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/interviews'
     | '/offer-comp'
     | '/settings'
+    | '/tasks'
     | '/jobs/new'
     | '/jobs/$jobId/apply'
     | '/jobs/$jobId/log-interview'
@@ -231,6 +242,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_app/interviews'
     | '/_authenticated/_app/offer-comp'
     | '/_authenticated/_app/settings'
+    | '/_authenticated/_app/tasks'
     | '/_authenticated/jobs/$jobId'
     | '/_authenticated/jobs/new'
     | '/_authenticated/jobs/$jobId/apply'
@@ -325,6 +337,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppSettingsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/_app/tasks': {
+      id: '/_authenticated/_app/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof AuthenticatedAppTasksRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/jobs/$jobId': {
       id: '/_authenticated/jobs/$jobId'
       path: '/jobs/$jobId'
@@ -383,6 +402,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppInterviewsRoute: typeof AuthenticatedAppInterviewsRoute
   AuthenticatedAppOfferCompRoute: typeof AuthenticatedAppOfferCompRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
+  AuthenticatedAppTasksRoute: typeof AuthenticatedAppTasksRoute
   AuthenticatedAppJobsIndexRoute: typeof AuthenticatedAppJobsIndexRoute
 }
 
@@ -392,6 +412,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppInterviewsRoute: AuthenticatedAppInterviewsRoute,
   AuthenticatedAppOfferCompRoute: AuthenticatedAppOfferCompRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
+  AuthenticatedAppTasksRoute: AuthenticatedAppTasksRoute,
   AuthenticatedAppJobsIndexRoute: AuthenticatedAppJobsIndexRoute,
 }
 
